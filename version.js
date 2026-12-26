@@ -2,8 +2,11 @@
 // Players see the newest notes when an update is ready, and the whole list under Help.
 self.APP = {
   id: 'huzzah-sudoku',
-  version: '1.2.0',
+  version: '1.3.0',
   notes: [
+    { version: '1.3.0', date: 'December 25, 2026', items: [
+      'Moving in: if you played the older version on Claude, its new “We’ve moved” button brings your puzzles, best times and settings here.'
+    ] },
     { version: '1.2.0', date: 'December 25, 2026', items: [
       'Install setup: step-by-step help for putting the game on your Android phone, iPhone, iPad or computer. Find it under Pause or Help.',
       'On phones that allow it, one tap installs the game.',

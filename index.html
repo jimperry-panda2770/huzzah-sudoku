@@ -478,11 +478,32 @@ const flags=()=>{const w=$('frame').clientWidth,n=Math.ceil(w/34),s=w/n,C=['var(
   $('bunting').innerHTML=[...Array(n).keys()].map(i=>`<path d="M${i*s+2} 0h${s-4}l${-(s-4)/2} 15z" fill="${C[i%3]}"/>`).join('')+`<path d="M0 1.5H${w}" stroke="#2b0d17" stroke-width="3"/>`};
 const ro=new ResizeObserver(flags);ro.observe($('frame'));
 
-const boot=()=>{let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch{}
+// ---- unpacking: the old home's link carries saved puzzles after the #. Everything in it is checked before use
+function unpack(){
+  const m=/^#save=([\w-]+)$/.exec(location.hash);if(!m)return null;history.replaceState(null,'',location.pathname+location.search);
+  try{const d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))),num=x=>Number.isInteger(x)&&x>=0&&x<1e7?x:0;
+    const o={level:LV.includes(d.l)?d.l:'easy',games:{},moved:{},today:{d:day(),n:d.d?.d===day()?num(d.d.n):0},total:num(d.T),best:{},by:{},opt:{},tour:d.w?1:0};
+    for(const l of LV){if(num(d.b?.[l]))o.best[l]=num(d.b[l]);if(num(d.y?.[l]))o.by[l]=num(d.y[l]);
+      const q=d.g?.[l],Z=l==='mini'?36:81;if(!q)continue;const N=Math.sqrt(Z),row=t=>typeof t==='string'&&t.length===Z&&/^\d+$/.test(t)&&[...t].every(c=>+c<=N)?[...t].map(Number):null;
+      const p=row(q[0]),v=row(q[1]),n=(String(q[2]).match(/../g)||[]).map(x=>parseInt(x,36)&GEO[Z].ALL),sol=p&&logic(p,3);
+      if(!sol||!v||n.length!==Z||p.some((x,i)=>x&&x!==v[i]))continue;
+      o.games[l]={p,sol,v,n,u:[],t:num(q[3]),h:num(q[4]),done:v.every((x,i)=>x===sol[i])};o.moved[l]=!!q[6]}
+    for(const k of['snd','bad','clean','time','hc'])if(typeof d.o?.[k]==='boolean')o.opt[k]=d.o[k];
+    for(const[k,a]of Object.entries({color:['tournament','ocean','garden','berry','sunset','stone'],mode:['auto','light','dark'],size:[0,1,2,3],font:['clean','round','book','clear','wide']}))if(a.includes(d.o?.[k]))o.opt[k]=d.o[k];
+    if(!Object.keys(o.games).length&&!o.total)return null;
+    return o}catch{return null}}
+// someone who has played here already keeps their puzzles; counts are added and the faster time wins
+function merge(o){for(const l of LV){if(o.games[l]&&o.moved[l]&&!o.games[l].done&&!S.games[l]?.u.length)S.games[l]=o.games[l];
+    if(o.best[l])S.best[l]=Math.min(S.best[l]||1e9,o.best[l]);if(o.by[l])S.by[l]=(S.by[l]||0)+o.by[l]}
+  S.total+=o.total;if(S.today.d!==day())S.today={d:day(),n:0};S.today.n+=o.today.n;S.unpacked=1;sel=-1;show('');draw();save();menu('Welcome home')}
+addEventListener('hashchange',()=>{if(location.hash.startsWith('#save='))location.reload()});
+const boot=()=>{let o=null;const box=unpack();try{o=JSON.parse(localStorage.getItem(KEY))}catch{}
+  const played=o&&o.games&&(o.total||Object.values(o.games).some(g=>g.u.length)),fresh1=box&&!played;
+  if(fresh1){o={...box,unpacked:1,ver:APP.version};if(!o.games[o.level])delete o.games[o.level]}
   S=o&&o.games?o:{level:'easy',games:{},today:{d:day(),n:0},total:0,best:{},opt:{}};
   S.opt={snd:false,bad:true,clean:true,time:true,...LOOK,...S.opt};if(S.opt.big)S.opt.size=2;delete S.opt.big;S.by??={};
   if(!G())S.games[S.level]=fresh(S.level);
-  draw();save();if(!S.tour)tour(0);else if(G().done)winShow();else if(S.ver&&S.ver!==APP.version)news('done');else if(G().u.length)menu('Welcome back');
+  draw();save();if(!S.tour)tour(0);else if(fresh1)menu('Welcome home');else if(box&&!S.unpacked)ask('Bring your old puzzles?','Solved counts are added together and the faster best times are kept. Puzzles you’ve started here stay.','Bring them over',()=>merge(box));else if(G().done)winShow();else if(S.ver&&S.ver!==APP.version)news('done');else if(G().u.length)menu('Welcome back');
   if(S.tour){S.ver=APP.version;save()}};
 boot();
 
