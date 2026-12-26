@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Huzzah Sudoku</title>
-<meta name="description" content="Unlimited Sudoku puzzles in easy, medium and hard, with notes, hints, color themes and a trumpet fanfare when you finish. Free, installable and works offline.">
+<meta name="description" content="Unlimited Sudoku puzzles in easy, medium and hard plus a quick 6 by 6 mini, with notes, hints, color themes and a trumpet fanfare when you finish. Free, installable and works offline.">
 <meta property="og:title" content="Huzzah Sudoku"><meta property="og:description" content="Unlimited Sudoku puzzles with a trumpet fanfare when you finish.">
 <meta name="theme-color" content="#f7bb1d"><link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Sudoku">
@@ -51,7 +51,7 @@ header{display:flex;align-items:center;gap:2px}
 #ttl{flex:1}header h1{font-size:clamp(22px,7cqw,30px);white-space:nowrap}
 .ic{width:44px;height:44px;display:grid;place-items:center;border-radius:12px}
 .ic svg,.tool svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#levels{display:grid;grid-template-columns:repeat(3,1fr);background:var(--paper);border-radius:12px;padding:3px}
+#levels{display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper);border-radius:12px;padding:3px}
 #levels button{min-height:38px;border-radius:9px}
 #levels [aria-pressed=true]{background:var(--btn);color:#fff}
 #stat{display:flex;gap:14px;font-size:14px;line-height:1.25;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -64,11 +64,11 @@ header{display:flex;align-items:center;gap:2px}
 <button class="ic" id="snd" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/><path class="x" d="M3 3l18 18"/></svg></button>
 <button class="ic" id="helpb" aria-label="Help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9.5a3 3 0 1 1 4.2 2.7c-.8.4-1.2.9-1.2 1.8M12 17.2v.1"/></svg></button>
 <button class="ic" id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg></button></header>
-<div id="levels"><button data-l="easy">Easy</button><button data-l="medium">Medium</button><button data-l="hard">Hard</button></div>
+<div id="levels"><button data-l="mini">Mini</button><button data-l="easy">Easy</button><button data-l="medium">Medium</button><button data-l="hard">Hard</button></div>
 </div>
 <style>
-#board{justify-self:center;width:var(--b);height:var(--b);display:grid;grid-template:repeat(9,minmax(0,1fr))/repeat(9,minmax(0,1fr));background:var(--paper);border:3px solid var(--bold);border-radius:8px;overflow:hidden}
-.c{display:grid;place-items:center;font-size:calc(var(--b)*.068*var(--z));font-weight:600;line-height:1;border-right:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;border-radius:0;font-variant-numeric:lining-nums}
+#board{justify-self:center;width:var(--b);height:var(--b);display:grid;grid-template:repeat(var(--n,9),minmax(0,1fr))/repeat(var(--n,9),minmax(0,1fr));background:var(--paper);border:3px solid var(--bold);border-radius:8px;overflow:hidden}
+.c{display:grid;place-items:center;font-size:calc(var(--b)*.612/var(--n,9)*var(--z));font-weight:600;line-height:1;border-right:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;border-radius:0;font-variant-numeric:lining-nums}
 .c.r{border-right:2.5px solid var(--bold)}.c.d{border-bottom:2.5px solid var(--bold)}.c.x{border-right:0}.c.y{border-bottom:0}
 .c.mine{color:var(--mine)}.c.peer{background:var(--peer)}.c.same{background:var(--same)}.c.bad{background:var(--bad);color:var(--ink);text-decoration:underline wavy 2px}
 .c.sel{background:var(--sel);color:var(--onsel)}.c.sel.bad{box-shadow:inset 0 0 0 4px var(--bad)}
@@ -93,6 +93,8 @@ header{display:flex;align-items:center;gap:2px}
 #pad small{font-size:13px;font-weight:600;opacity:.8}
 #pad .done{opacity:.4}
 #pad.note button[data-n]{font-size:calc(17px*var(--z));outline:2px dashed var(--ink);outline-offset:-5px}
+.mini{--n:6}.mini #board .n{grid-template-rows:repeat(2,minmax(0,1fr));font-size:calc(var(--b)*.043*min(var(--z),1.16));padding:3px}
+#app.mini #pad{grid-template-columns:repeat(4,1fr)}.mini #erase{grid-area:1/4/3/5;height:auto}
 #toast{position:absolute;left:50%;top:72px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;text-align:center;width:max-content;max-width:84%;pointer-events:none}
 @container (min-aspect-ratio:1/1) and (min-width:640px){
  #app{--b:min(100cqh - 42px,100cqw - 340px,680px);grid-template-columns:var(--b) 280px;column-gap:24px;row-gap:6px;align-content:center;grid-template-rows:auto 1fr}
@@ -117,7 +119,7 @@ header{display:flex;align-items:center;gap:2px}
 .col{display:grid;gap:10px;width:min(320px,86cqw)}
 .sw{display:flex;justify-content:space-between;align-items:center;text-align:left;gap:12px}
 .sw i{font-style:normal;color:var(--mine)}
-#best{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(320px,86cqw);font-variant-numeric:tabular-nums}
+#best{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:14px;line-height:1.3;width:min(360px,92cqw);font-variant-numeric:tabular-nums}
 #best b{display:block;font-size:22px}
 #win{overflow:hidden}
 #win h2{font-size:clamp(56px,17cqw,96px)}
@@ -139,7 +141,7 @@ details p{padding:0 20px 14px;font-weight:400}
 .mb{display:grid;grid-template:repeat(3,44px)/repeat(3,44px);background:var(--paper);border:3px solid var(--bold);border-radius:8px;overflow:hidden}
 .mb .c{font-size:25px}.mb .n{font-size:12px}
 .mk{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mk span{min-width:46px;height:44px;border-radius:10px;background:var(--paper);display:grid;place-items:center;font-size:22px;font-weight:700;padding:0 8px;box-shadow:0 3px 0 var(--edge)}
-.mk .w{grid-column:1/-1;font-size:15px}.mk .on{background:var(--sel);color:var(--onsel);transform:translateY(3px);box-shadow:none}
+.mk .t{font-size:15px}.mk .w{grid-column:1/-1;font-size:15px}.mk .on{background:var(--sel);color:var(--onsel);transform:translateY(3px);box-shadow:none}
 #tourp{min-height:92px}
 #dots{display:flex;gap:7px}#dots i{width:10px;height:10px;border-radius:50%;border:2px solid var(--ink)}#dots .on{background:var(--ink)}
 </style>
@@ -183,11 +185,11 @@ details p{padding:0 20px 14px;font-weight:400}
 <h2 id="helph">Help</h2>
 <div class="col">
 <button class="big" id="showtour">Show me the walkthrough</button>
-<details name="h"><summary>The rules</summary><p>Fill every empty square so that each row, each column and each 3 by 3 box holds the numbers 1 to 9 once. Every puzzle has just one answer, and you never have to guess.</p></details>
-<details name="h"><summary>Filling squares</summary><p>Tap a square, then a number. Tap the same number again, or the eraser, to take it out. Undo steps back as far as you like. The small ×3 beside a number means three are left to place, and a check mark means all nine are in.</p></details>
+<details name="h"><summary>The rules</summary><p>Fill every empty square so that each row, each column and each 3 by 3 box holds the numbers 1 to 9 once. Mini is smaller: the numbers 1 to 6, in boxes three wide and two tall. Every puzzle has just one answer, and you never have to guess.</p></details>
+<details name="h"><summary>Filling squares</summary><p>Tap a square, then a number. Tap the same number again, or the eraser, to take it out. Undo steps back as far as you like. The small ×3 beside a number means three are left to place, and a check mark means they’re all in.</p></details>
 <details name="h"><summary>Using notes</summary><p>Turn Notes on to pencil small numbers into a square. Tap a note’s number again to remove it. Turn Notes off to place your answer. The pause screen can pencil in every possible note for you.</p></details>
 <details name="h"><summary>When you’re stuck</summary><p>Look for a row, column or box that is nearly full. Or tap a number already on the board to light up every match, then find a box where only one spot is left for it. In Hard, look for two squares in a box with the same two notes: those numbers belong there and nowhere else in that box. Hint fills one square; puzzles with hints don’t count for best times.</p></details>
-<details name="h"><summary>Levels</summary><p>Easy starts with 38 numbers and Medium with about 30. Hard starts with about 25 and needs notes. Each level keeps its own puzzle, so you can switch and come back.</p></details>
+<details name="h"><summary>Levels</summary><p>Mini is a quick 6 by 6 puzzle using 1 to 6. Easy starts with 38 numbers and Medium with about 30. Hard starts with about 25 and needs notes. Each level keeps its own puzzle, so you can switch and come back.</p></details>
 <details name="h"><summary>Sound, colors and text</summary><p>The music note turns all sound on or off. Under Pause, Colors and text has six color themes, light and dark, four number sizes, five fonts and high contrast. Settings can hide the timer. Wrong numbers get a wavy underline as well as a color.</p></details>
 <details name="h"><summary>Keyboard and saving</summary><p>Arrow keys move, 1 to 9 fill, Backspace erases, N is notes, Z is undo, P pauses. Your puzzles, times and settings save by themselves on this device only.</p></details>
 <details name="h"><summary>Put it on your phone</summary><p id="insttext">On Android, open this page in Chrome, tap the three dots, then “Add to Home screen” or “Install app”. On an iPhone, open it in Safari, tap Share, then “Add to Home Screen”. After that it opens like any other app, even without a signal.</p></details>
@@ -225,89 +227,94 @@ details p{padding:0 20px 14px;font-weight:400}
 <script src="version.js"></script>
 <script>
 /* ---- puzzle maker: digs numbers out only while pure logic still solves it, so every puzzle has one answer and never needs a guess ---- */
-const UNITS=[],PEERS=[];
-for(let i=0;i<9;i++){const r=[],c=[],b=[];for(let j=0;j<9;j++){r.push(i*9+j);c.push(j*9+i);b.push((Math.floor(i/3)*3+Math.floor(j/3))*9+i%3*3+j%3)}UNITS.push(r,c,b)}
-for(let i=0;i<81;i++)PEERS.push([...new Set(UNITS.filter(u=>u.includes(i)).flat())].filter(j=>j!==i));
-const BOXES=UNITS.filter((_,k)=>k%3===2),LINES=UNITS.filter((_,k)=>k%3!==2);
+// GEO[81] is the 9 by 9 grid; GEO[36] is Mini, 6 by 6 with boxes three wide and two tall
+const geo=(N,W,H)=>{const UNITS=[],PEERS=[],all=[...Array(N).keys()];
+  for(const i of all){const top=Math.floor(i/H)*H,left=i%H*W;
+    UNITS.push(all.map(j=>i*N+j),all.map(j=>j*N+i),all.map(j=>(top+Math.floor(j/W))*N+left+j%W))}
+  for(let i=0;i<N*N;i++)PEERS.push([...new Set(UNITS.filter(u=>u.includes(i)).flat())].filter(j=>j!==i));
+  return{N,W,H,ALL:(1<<N)-1,DIG:all.map(i=>i+1),UNITS,PEERS,BOXES:UNITS.filter((_,k)=>k%3===2),LINES:UNITS.filter((_,k)=>k%3!==2)}};
+const GEO={81:geo(9,3,3),36:geo(6,3,2)};
 const bits=m=>{let n=0;while(m){m&=m-1;n++}return n};
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 // tier 1: last spot in a box. tier 2: any single. tier 3: locked numbers and pairs too.
 function logic(p,tier){
-  const g=p.slice(),m=Array(81).fill(511);let left=81;
+  const {N,ALL,UNITS,PEERS,BOXES,LINES}=GEO[p.length],Z=N*N,g=p.slice(),m=Array(Z).fill(ALL);let left=Z;
   const put=(i,b)=>{g[i]=32-Math.clz32(b);m[i]=0;left--;for(const q of PEERS[i])m[q]&=~b};
-  for(let i=0;i<81;i++)if(p[i])put(i,1<<p[i]-1);
-  const only=us=>{let hit=false;for(const u of us)for(let b=1;b<512;b<<=1){let at=-1,n=0;for(const i of u)if(m[i]&b){at=i;n++}if(n===1){put(at,b);hit=true}}return hit};
+  for(let i=0;i<Z;i++)if(p[i])put(i,1<<p[i]-1);
+  const only=us=>{let hit=false;for(const u of us)for(let b=1;b<=ALL;b<<=1){let at=-1,n=0;for(const i of u)if(m[i]&b){at=i;n++}if(n===1){put(at,b);hit=true}}return hit};
   const drop=(i,b)=>{if(m[i]&b){m[i]&=~b;return true}return false};
   while(left){
     if(only(BOXES))continue;
     if(tier<2)return null;
     if(only(LINES))continue;
     let hit=false;
-    for(let i=0;i<81;i++)if(m[i]&&bits(m[i])===1){put(i,m[i]);hit=true}
+    for(let i=0;i<Z;i++)if(m[i]&&bits(m[i])===1){put(i,m[i]);hit=true}
     if(hit)continue;
     if(tier<3)return null;
-    for(const [A,B] of [[BOXES,LINES],[LINES,BOXES]])for(const u of A)for(let b=1;b<512;b<<=1){
+    for(const [A,B] of [[BOXES,LINES],[LINES,BOXES]])for(const u of A)for(let b=1;b<=ALL;b<<=1){
       const s=u.filter(i=>m[i]&b);if(s.length<2||s.length>3)continue;
       for(const v of B)if(s.every(i=>v.includes(i)))for(const i of v)if(!s.includes(i)&&drop(i,b))hit=true}
     for(const u of UNITS){
       const two=u.filter(i=>bits(m[i])===2);
       for(const a of two)for(const c of two)if(a<c&&m[a]===m[c]){const k=m[a];for(const i of u)if(i!==a&&i!==c&&drop(i,k))hit=true}
-      for(let x=1;x<512;x<<=1)for(let y=x<<1;y<512;y<<=1){
+      for(let x=1;x<=ALL;x<<=1)for(let y=x<<1;y<=ALL;y<<=1){
         const X=u.filter(i=>m[i]&x),Y=u.filter(i=>m[i]&y);
-        if(X.length===2&&Y.length===2&&X[0]===Y[0]&&X[1]===Y[1])for(const i of X)if(drop(i,511&~(x|y)))hit=true}}
+        if(X.length===2&&Y.length===2&&X[0]===Y[0]&&X[1]===Y[1])for(const i of X)if(drop(i,ALL&~(x|y)))hit=true}}
     if(!hit)return null;
   }
   return g;
 }
-function fullGrid(){
-  const g=Array(81).fill(0);
+function fullGrid(Z){
+  const {ALL,DIG,PEERS}=GEO[Z],g=Array(Z).fill(0);
   const go=()=>{let best=-1,bm=0,bn=10;
-    for(let i=0;i<81;i++)if(!g[i]){let k=511;for(const q of PEERS[i])if(g[q])k&=~(1<<g[q]-1);const n=bits(k);if(n<bn){best=i;bm=k;bn=n;if(n<2)break}}
+    for(let i=0;i<Z;i++)if(!g[i]){let k=ALL;for(const q of PEERS[i])if(g[q])k&=~(1<<g[q]-1);const n=bits(k);if(n<bn){best=i;bm=k;bn=n;if(n<2)break}}
     if(best<0)return true;
-    for(const d of shuffle([1,2,3,4,5,6,7,8,9]))if(bm&1<<d-1){g[best]=d;if(go())return true}
+    for(const d of shuffle(DIG.slice()))if(bm&1<<d-1){g[best]=d;if(go())return true}
     g[best]=0;return false};
   go();return g}
-const SPEC={easy:{tier:1,keep:38},medium:{tier:2,keep:30},hard:{tier:3,keep:25}};
+const SPEC={mini:{tier:2,keep:12,size:36},easy:{tier:1,keep:38},medium:{tier:2,keep:30},hard:{tier:3,keep:25}};
 function make(level){
-  const {tier,keep}=SPEC[level];let last;
+  const {tier,keep,size=81}=SPEC[level];let last;
   for(let t=0;t<40;t++){
-    const sol=fullGrid(),p=sol.slice();let n=81;
-    for(const i of shuffle([...Array(81).keys()])){if(n<=keep)break;const v=p[i];p[i]=0;if(logic(p,tier))n--;else p[i]=v}
+    const sol=fullGrid(size),p=sol.slice();let n=size;
+    for(const i of shuffle([...Array(size).keys()])){if(n<=keep)break;const v=p[i];p[i]=0;if(logic(p,tier))n--;else p[i]=v}
     last={p,sol};
     if(level!=='hard'?n<=keep+2:!logic(p,2))break;
   }
   return last}
 </script>
 <script>{
-const $=i=>document.getElementById(i),KEY='huzzah-sudoku-1',LV=['easy','medium','hard'],cap=s=>s[0].toUpperCase()+s.slice(1);
-const fresh=l=>{const {p,sol}=make(l);return{p,sol,v:p.slice(),n:Array(81).fill(0),u:[],t:0,h:0,done:false}};
+const $=i=>document.getElementById(i),KEY='huzzah-sudoku-1',LV=['mini','easy','medium','hard'],cap=s=>s[0].toUpperCase()+s.slice(1);
+const fresh=l=>{const {p,sol}=make(l);return{p,sol,v:p.slice(),n:p.map(()=>0),u:[],t:0,h:0,done:false}};
 const LOOK={color:'tournament',mode:'auto',size:1,font:'clean',hc:false};
 let S,sel=-1,noteMode=false,open='',yes=null,popAt=-1,toastT;
 const day=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
-const G=()=>S.games[S.level];
+const G=()=>S.games[S.level],Q=()=>GEO[G().p.length];
 const clock=t=>{const h=Math.floor(t/3600),m=Math.floor(t/60)%60,s=String(t%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+s:m+':'+s};
 const count=()=>S.today.d===day()?S.today.n:0;
 
-$('board').innerHTML=[...Array(81).keys()].map(i=>{const c=i%9,r=Math.floor(i/9);return`<button class="c" data-i="${i}" tabindex="-1"></button>`}).join('');
-const cells=[...$('board').children];
+let cells=[];
+function grid(){const {N}=Q();if(cells.length===N*N)return;
+  $('board').innerHTML=G().p.map((_,i)=>`<button class="c" data-i="${i}" tabindex="-1"></button>`).join('');cells=[...$('board').children];
+  $('app').classList.toggle('mini',N===6);for(const b of $('pad').querySelectorAll('[data-n]'))b.hidden=+b.dataset.n>N}
 $('pad').innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<button data-n="${n}">${n}<small></small></button>`).join('')+'<button id="erase" aria-label="Erase"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M9 5h12v14H9l-6-7zM12 9l6 6M18 9l-6 6"/></svg></button>';
 
 function draw(){
-  const g=G(),sv=sel>=0?g.v[sel]:0,peers=sel>=0?PEERS[sel]:[];
+  grid();const g=G(),{N,W,H,DIG,PEERS}=Q(),sv=sel>=0?g.v[sel]:0,peers=sel>=0?PEERS[sel]:[];
   cells.forEach((el,i)=>{
-    const v=g.v[i],c=i%9,r=Math.floor(i/9),k=['c'];
-    if(c===2||c===5)k.push('r');if(r===2||r===5)k.push('d');if(c===8)k.push('x');if(r===8)k.push('y');
+    const v=g.v[i],c=i%N,r=Math.floor(i/N),k=['c'];
+    if(c===N-1)k.push('x');else if(c%W===W-1)k.push('r');if(r===N-1)k.push('y');else if(r%H===H-1)k.push('d');
     if(!g.p[i])k.push('mine');
     if(peers.includes(i))k.push('peer');if(v&&v===sv)k.push('same');
     const clash=v&&PEERS[i].some(q=>g.v[q]===v);
     if(v&&!g.p[i]&&(clash||S.opt.bad&&v!==g.sol[i]))k.push('bad');
     if(i===sel)k.push('sel');if(i===popAt)k.push('pop');
     el.className=k.join(' ');
-    el.innerHTML=v?v:g.n[i]?'<span class="n">'+[1,2,3,4,5,6,7,8,9].map(d=>g.n[i]&1<<d-1?`<span class="${d===sv?'hit':''}">${d}</span>`:'<span></span>').join('')+'</span>':'';
+    el.innerHTML=v?v:g.n[i]?'<span class="n">'+DIG.map(d=>g.n[i]&1<<d-1?`<span class="${d===sv?'hit':''}">${d}</span>`:'<span></span>').join('')+'</span>':'';
     el.setAttribute('aria-label',`Row ${r+1}, column ${c+1}, ${v||'empty'}`);
   });popAt=-1;
-  for(const b of $('pad').querySelectorAll('[data-n]')){const left=9-g.v.filter(x=>x===+b.dataset.n).length;b.lastChild.textContent=left>0?'×'+left:'✓';b.setAttribute('aria-label',b.dataset.n+', '+(left>0?left+' left':'all placed'));b.classList.toggle('done',left<=0)}
+  for(const b of $('pad').querySelectorAll('[data-n]')){const left=N-g.v.filter(x=>x===+b.dataset.n).length;b.lastChild.textContent=left>0?'×'+left:'✓';b.setAttribute('aria-label',b.dataset.n+', '+(left>0?left+' left':'all placed'));b.classList.toggle('done',left<=0)}
   $('pad').classList.toggle('note',noteMode);
   $('notes').setAttribute('aria-pressed',noteMode);$('notes').lastChild.textContent=noteMode?'Notes on':'Notes off';
   $('undo').style.opacity=g.u.length?1:.45;
@@ -329,13 +336,13 @@ function setSound(on){S.opt.snd=on;if(on)SFX.on();else{$('fan').pause();const b=
 function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,1900)}
 function show(id){hush();for(const s of['menu','ask','win','help','tour','look','news'])$(s).hidden=s!==id;open=id;$('app').inert=!!id;if(id){$(id).scrollTop=0;$(id).querySelector('.big').focus({preventScroll:true})}}
 const mark=()=>{const g=G();g.u.push([g.v.slice(),g.n.slice()]);if(g.u.length>200)g.u.shift()};
-function place(i,d){const g=G();g.v[i]=d;g.n[i]=0;popAt=i;if(S.opt.clean)for(const q of PEERS[i])g.n[q]&=~(1<<d-1)}
+function place(i,d){const g=G();g.v[i]=d;g.n[i]=0;popAt=i;if(S.opt.clean)for(const q of Q().PEERS[i])g.n[q]&=~(1<<d-1)}
 function chime(i){const g=G(),right=k=>g.v[k]===g.sol[k];if(g.v.every((v,k)=>right(k)))return;
   if(!right(i))return S.opt.bad?SFX.wrong():SFX.place();
-  const line=UNITS.some(u=>u.includes(i)&&u.every(right)),all=g.sol.every((d,k)=>d!==g.v[i]||g.v[k]===d); // all nine of this number are in
+  const line=Q().UNITS.some(u=>u.includes(i)&&u.every(right)),all=g.sol.every((d,k)=>d!==g.v[i]||g.v[k]===d); // every one of this number is in
   if(line)SFX.line();if(all)SFX.num(line?.4:0);if(!line&&!all)SFX.place()}
 function enter(d){
-  const g=G();if(open||g.done)return;
+  const g=G();if(open||g.done||d>Q().N)return;
   if(sel<0)return toast('Tap a square first, then a number');
   if(g.p[sel])return toast('That number came with the puzzle');
   if(noteMode){if(g.v[sel])return toast('Erase the number to add notes');mark();g.n[sel]^=1<<d-1;SFX.note()}
@@ -350,7 +357,7 @@ function undo(){const g=G(),u=g.u.pop();if(open||!u)return;[g.v,g.n]=u;SFX.note(
 function hint(){
   const g=G();if(open||g.done)return;
   let i=sel;if(i<0||g.v[i]===g.sol[i]){ // nothing useful selected: pick the open square with the fewest choices
-    let bn=99;g.v.forEach((v,k)=>{if(v===g.sol[k])return;const n=9-new Set(PEERS[k].map(q=>g.v[q]).filter(Boolean)).size;if(n<bn){bn=n;i=k}})}
+    let bn=99;g.v.forEach((v,k)=>{if(v===g.sol[k])return;const n=Q().N-new Set(Q().PEERS[k].map(q=>g.v[q]).filter(Boolean)).size;if(n<bn){bn=n;i=k}})}
   mark();sel=i;g.h++;place(i,g.sol[i]);chime(i);after()}
 function start(l){S.level=l;S.games[l]=fresh(l);sel=-1;noteMode=false;show('');draw();save()}
 function sound(){const a=$('fan');a.currentTime=0;a.play().catch(()=>{})}
@@ -365,7 +372,7 @@ function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)ret
   const C=['var(--btn)','#fff','var(--flag)','#ff7a1a','#ffe08a'];
   for(let i=0;i<46;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${Math.random()*100}%;background:${C[i%5]};animation-duration:${2.4+Math.random()*2.6}s;animation-delay:${Math.random()*1.6}s`;$('win').append(e);setTimeout(()=>e.remove(),7000)}}
 function menu(title){$('menuh').textContent=typeof title==='string'?title:'Paused';$('solvedline').textContent=`${count()} solved today, ${S.total} in all.`;
-  $('best').innerHTML=LV.map(l=>`<span><b>${S.best[l]?clock(S.best[l]):'–'}</b>${cap(l)} best<br>${S.by[l]||0} solved</span>`).join('');
+  $('best').innerHTML=LV.map(l=>`<span><b>${S.best[l]?clock(S.best[l]):'–'}</b>${cap(l)}<br>best<br>${S.by[l]||0} solved</span>`).join('');
   opts();if(open!=='menu')show('menu')}
 function opts(){for(const b of document.querySelectorAll('[data-opt]')){const on=S.opt[b.dataset.opt];b.lastChild.textContent=on?'On':'Off';b.setAttribute('aria-pressed',!!on)}}
 // ---- walkthrough: title, words, and picture frames [cells, picked square, pressed key]; a string of notes shows small
@@ -374,13 +381,13 @@ const TOUR=[
 ['Tap, then tap','Tap an empty square, then tap the number that goes there. A wrong number gets a red wavy line.',[[[5,3,8,'',7,2,1,9,4]],[[5,3,8,'',7,2,1,9,4],3],[[5,3,8,6,7,2,1,9,4],3,6]],[4,6]],
 ['Pencil in notes','Not sure yet? Turn Notes on and tap the numbers that might fit. Turn it off to place your answer.',[[[5,'',8,'',7,2,1,9,''],3,'Notes on'],[[5,'',8,'n4',7,2,1,9,''],3,4],[[5,'',8,'n46',7,2,1,9,''],3,6]],['Notes on',4,6]],
 ['Help is close by','Undo takes back a move and Hint fills a square. The question mark opens Help, and Pause has colors, fonts and number sizes.',[[[5,3,8,'',7,2,1,9,4]],[[5,3,8,6,7,2,1,9,4],3,'Hint'],[[5,3,8,'',7,2,1,9,4],3,'Undo']],['Undo','Hint']],
-['Play all you like','Pick Easy, Medium or Hard. Each keeps its own puzzle, and New deals another whenever you want one.',[[['',3,8,'',7,'',1,9,''],-1,'Easy'],[['',3,'','',7,'',1,'',''],-1,'Medium'],[['','','','',7,'','','',4],-1,'Hard']],['Easy','Medium','Hard']],
+['Play all you like','Mini is a quick puzzle with just 1 to 6. Easy, Medium and Hard use 1 to 9. Each keeps its own puzzle, and New deals another.',[[[1,'',3,4,'',6,'',3,''],-1,'Mini'],[['',3,8,'',7,'',1,9,''],-1,'Easy'],[['',3,'','',7,'',1,'',''],-1,'Medium'],[['','','','',7,'','','',4],-1,'Hard']],['Mini','Easy','Medium','Hard']],
 ['Sound on?','Finish a puzzle to hear trumpets and a cheering crowd. The music note up top turns sound on or off any time.',null,[]]];
 let at=0,fr=0,tourT;
 const small=n=>'<span class="n">'+[1,2,3,4,5,6,7,8,9].map(d=>`<span>${n.includes(d)?d:''}</span>`).join('')+'</span>';
 function frame(){const [,,F,K]=TOUR[at];if(!F){$('pic').innerHTML='<svg viewBox="0 0 440 180" width="350" height="143"><use href="#trum" transform="translate(222 0)"/><use href="#trum" transform="translate(218 0) scale(-1 1)"/></svg>';return}
   const [c,p=-1,k]=F[fr%F.length];
-  $('pic').innerHTML='<div class="mb">'+c.map((v,i)=>`<span class="c ${i%3===2?'x':''} ${i>5?'y':''} ${i===p?'sel':''}">${String(v)[0]==='n'?small(v):v}</span>`).join('')+'</div>'+(K.length?'<div class="mk">'+K.map(x=>`<span class="${String(x).length>1?'w':''} ${x===k?'on':''}">${x}</span>`).join('')+'</div>':'')}
+  $('pic').innerHTML='<div class="mb">'+c.map((v,i)=>`<span class="c ${i%3===2?'x':''} ${i>5?'y':''} ${i===p?'sel':''}">${String(v)[0]==='n'?small(v):v}</span>`).join('')+'</div>'+(K.length?'<div class="mk">'+K.map(x=>`<span class="${String(x).length>1?K.length>3?'t':'w':''} ${x===k?'on':''}">${x}</span>`).join('')+'</div>':'')}
 function tour(n){const last=n===TOUR.length-1;at=n;if(open!=='tour')show('tour');hush();clearInterval(tourT);
   $('tourh').textContent=TOUR[n][0];$('tourp').textContent=TOUR[n][1];
   $('dots').innerHTML=TOUR.map((_,i)=>`<i class="${i===n?'on':''}"></i>`).join('');
@@ -412,14 +419,14 @@ $('sample').innerHTML=[['5'],['3','mine same'],['8','mine bad'],['',''],['7','mi
 $('look').addEventListener('click',e=>{const b=e.target.closest('[data-o] button');if(!b)return;const k=b.parentNode.dataset.o;S.opt[k]=k==='size'?+b.dataset.v:b.dataset.v;dress();save()});
 $('hcb').onclick=()=>{S.opt.hc=!S.opt.hc;dress();save()};
 $('lookreset').onclick=()=>{Object.assign(S.opt,LOOK);dress();save()};
-$('allnotes').onclick=()=>{const g=G();mark();g.v.forEach((v,i)=>{if(v)return;let m=511;for(const q of PEERS[i])if(g.v[q])m&=~(1<<g.v[q]-1);g.n[i]=m});show('');draw();save();toast('Notes filled in. Undo takes them back')};
-$('restart').onclick=()=>ask('Start over?','All your numbers and notes on this puzzle will be cleared.','Start over',()=>{const g=G();Object.assign(g,{v:g.p.slice(),n:Array(81).fill(0),u:[],t:0,h:0});sel=-1;show('');draw();save()});
+$('allnotes').onclick=()=>{const g=G();mark();g.v.forEach((v,i)=>{if(v)return;let m=Q().ALL;for(const q of Q().PEERS[i])if(g.v[q])m&=~(1<<g.v[q]-1);g.n[i]=m});show('');draw();save();toast('Notes filled in. Undo takes them back')};
+$('restart').onclick=()=>ask('Start over?','All your numbers and notes on this puzzle will be cleared.','Start over',()=>{const g=G();Object.assign(g,{v:g.p.slice(),n:g.p.map(()=>0),u:[],t:0,h:0});sel=-1;show('');draw();save()});
 $('yes').onclick=()=>yes();$('no').onclick=()=>show('');
 $('again').onclick=()=>{$('fan').pause();start(S.level)};$('replay').onclick=sound;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&open&&open!=='win'){open==='tour'?endTour():show('');return}if(open||e.ctrlKey&&e.key!=='z'||e.metaKey&&e.key!=='z')return;
   if(/^[1-9]$/.test(e.key))enter(+e.key);else if(e.key==='Backspace'||e.key==='Delete'||e.key==='0')erase();
   else if(e.key==='n')$('notes').click();else if(e.key==='z')undo();else if(e.key==='p'){e.preventDefault();menu()}
-  else if(e.key.startsWith('Arrow')){e.preventDefault();if(sel<0)sel=40;else{const r=Math.floor(sel/9),c=sel%9,k=e.key;sel=k==='ArrowUp'?(r+8)%9*9+c:k==='ArrowDown'?(r+1)%9*9+c:k==='ArrowLeft'?r*9+(c+8)%9:r*9+(c+1)%9}draw()}});
+  else if(e.key.startsWith('Arrow')){e.preventDefault();const {N}=Q();if(sel<0)sel=0;else{const r=Math.floor(sel/N),c=sel%N,k=e.key;sel=k==='ArrowUp'?(r+N-1)%N*N+c:k==='ArrowDown'?(r+1)%N*N+c:k==='ArrowLeft'?r*N+(c+N-1)%N:r*N+(c+1)%N}draw()}});
 setInterval(()=>{const g=G();if(open||document.hidden||g.done)return;g.t++;$('time').textContent=clock(g.t);if(g.t%5===0)save()},1000);
 addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 const flags=()=>{const w=$('frame').clientWidth,n=Math.ceil(w/34),s=w/n,C=['var(--btn)','#fff','var(--flag)'];
