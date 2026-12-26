@@ -3,15 +3,19 @@
 self.APP = {
   id: 'huzzah-sudoku',
   name: 'Huzzah Sudoku',
-  version: '1.5.1',
+  version: '1.5.2',
   url: 'https://jimperry-panda2770.github.io/huzzah-sudoku/',
   // The address of the App Feedback script. It can only add feedback, never show it.
   inbox: 'https://script.google.com/macros/s/AKfycbxWFeZYZ_jLXmRfDBljal0DpfrA0Yle0DkfC4VlBH9cVe7kCep90bylw1IdiAhgvQhCvg/exec',
   // The address of the script that runs the optional rooms.
   rooms: 'https://script.google.com/macros/s/AKfycbxooPNQAr-S6WaeXrYqQezRkjRx44gpg6K7YKqqFYE4wNmQlAvtsazmpmdoW8B1iGic/exec',
-  // The page that lists all the apps. Credits links to it.
+  // The page that lists all the apps. The menu and About this app link to it.
   more: 'https://jimperry-panda2770.github.io/app-list/',
   notes: [
+    { version: '1.5.2', date: 'December 26, 2026', main: 'Our other apps are easier to find.', items: [
+      'More of our apps is now its own choice in the menu. It opens the list of all our apps.',
+      'Credits is now called About this app. It still shows who made it.'
+    ] },
     { version: '1.5.1', date: 'December 26, 2026', main: 'A clearer read aloud button.', items: [
       'The read aloud button is now a letter A with sound waves, so it doesn\u2019t look like a volume switch.'
     ] },
