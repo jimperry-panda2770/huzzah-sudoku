@@ -1,8 +1,8 @@
 {
-  "id": "./",
+  "id": "/huzzah-sudoku/",
   "name": "Huzzah Sudoku",
   "short_name": "Sudoku",
-  "description": "Unlimited Sudoku puzzles in easy, medium and hard, with a fanfare when you finish.",
+  "description": "Unlimited Sudoku puzzles in easy, medium, hard and mini, with a fanfare when you finish.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

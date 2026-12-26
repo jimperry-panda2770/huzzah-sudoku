@@ -1,7 +1,7 @@
 // Keeps the game working without a signal, and holds an update back until the player says yes.
 importScripts('version.js');
 const PREFIX = APP.id + '-', CACHE = PREFIX + APP.version;
-const FILES = ['./', 'index.html', 'version.js', 'manifest.webmanifest', 'fanfare.mp3', 'icon-192.png', 'icon-512.png',
+const FILES = ['./', 'index.html', 'kit.css', 'version.js', 'kit.js', 'maker.js', 'game.js', 'qr.svg', 'manifest.webmanifest', 'fanfare.mp3', 'icon-192.png', 'icon-512.png',
   'font-figtree.woff2', 'font-bitter.woff2', 'font-lexend.woff2', 'font-nunito.woff2', 'font-grenze-gotisch.woff2',
   'font-atkinson-400.woff2', 'font-atkinson-700.woff2'];
 

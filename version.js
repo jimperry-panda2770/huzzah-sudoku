@@ -1,9 +1,25 @@
-// The ONE file to change for every update: bump "version" and add a note at the TOP of the list.
+// The ONE file to change for every update: raise "version" and add a note at the TOP of the list. "main" is the one line people see first.
 // Players see the newest notes when an update is ready, and the whole list under Help.
 self.APP = {
   id: 'huzzah-sudoku',
-  version: '1.3.0',
+  name: 'Huzzah Sudoku',
+  version: '1.4.0',
+  url: 'https://jimperry-panda2770.github.io/huzzah-sudoku/',
+  // The address of the App Feedback script. It can only add feedback, never show it.
+  inbox: 'https://script.google.com/macros/s/AKfycbxWFeZYZ_jLXmRfDBljal0DpfrA0Yle0DkfC4VlBH9cVe7kCep90bylw1IdiAhgvQhCvg/exec',
+  // The page that lists all the apps. Credits links to it.
+  more: 'https://jimperry-panda2770.github.io/app-list/',
   notes: [
+    { version: '1.4.0', date: 'December 26, 2026', main: 'A Fantastic theme, sharing, backups and star ratings.', items: [
+      'Fantastic, a new color theme with rainbow bunting.',
+      'Send feedback or a star rating from the speech bubble at the top. No name or email needed.',
+      'Share the game with a link or a code to scan, and share your result when you finish a puzzle.',
+      'Save a backup of your puzzles, times and settings, and bring it back on any phone. It’s in Settings, under Pause.',
+      'Help has a search box and fits on one screen.',
+      'Any screen can read itself aloud, and Settings can speak each square and number as you play.',
+      'Credits, with a link to all of our apps.',
+      'The update message now shows which version you have and which one is ready.'
+    ] },
     { version: '1.3.0', date: 'December 25, 2026', items: [
       'Moving in: if you played the older version on Claude, its new “We’ve moved” button brings your puzzles, best times and settings here.'
     ] },

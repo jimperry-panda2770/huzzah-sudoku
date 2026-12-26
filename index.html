@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Huzzah Sudoku</title>
 <meta name="description" content="Unlimited Sudoku puzzles in easy, medium and hard plus a quick 6 by 6 mini, with notes, hints, color themes and a trumpet fanfare when you finish. Free, installable and works offline.">
-<meta property="og:title" content="Huzzah Sudoku"><meta property="og:description" content="Unlimited Sudoku puzzles with a trumpet fanfare when you finish.">
+<meta property="og:title" content="Huzzah Sudoku"><meta property="og:description" content="Unlimited Sudoku puzzles with a trumpet fanfare when you finish."><meta property="og:type" content="website"><meta property="og:url" content="https://jimperry-panda2770.github.io/huzzah-sudoku/"><meta property="og:image" content="https://jimperry-panda2770.github.io/huzzah-sudoku/icon-512.png">
 <meta name="theme-color" content="#f7bb1d"><link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Sudoku">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="kit.css">
 <style>
 @font-face{font-family:Figtree;src:url(font-figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
 @font-face{font-family:Bitter;src:url(font-bitter.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -14,12 +16,13 @@
 @font-face{font-family:"Grenze Gotisch";src:url(font-grenze-gotisch.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Atkinson Hyperlegible";src:url(font-atkinson-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Atkinson Hyperlegible";src:url(font-atkinson-700.woff2) format("woff2");font-weight:600 700;font-display:swap}
-:root{color-scheme:light dark;--bg:light-dark(#f7bb1d,#4a1020);--ink:light-dark(#2b0d17,#ffeccb);--paper:light-dark(#ffffff,#24080f);--line:light-dark(#d9c3c8,#6b3040);--bold:light-dark(#2b0d17,#f7bb1d);--mine:light-dark(#b3122f,#ffc94a);--peer:light-dark(#fff1cc,#36101b);--same:light-dark(#ffd766,#7a2a18);--sel:light-dark(#b3122f,#f7bb1d);--onsel:light-dark(#ffffff,#2b0d17);--bad:light-dark(#ffb9b0,#a3182c);--btn:light-dark(#b3122f,#c01734);--edge:var(--edge);--flag:light-dark(#1f6fb8,#3d8fd6)}
+:root{color-scheme:light dark;--bg:light-dark(#f7bb1d,#4a1020);--ink:light-dark(#2b0d17,#ffeccb);--paper:light-dark(#ffffff,#24080f);--line:light-dark(#d9c3c8,#6b3040);--bold:light-dark(#2b0d17,#f7bb1d);--mine:light-dark(#b3122f,#ffc94a);--peer:light-dark(#fff1cc,#36101b);--same:light-dark(#ffd766,#7a2a18);--sel:light-dark(#b3122f,#f7bb1d);--onsel:light-dark(#ffffff,#2b0d17);--bad:light-dark(#ffb9b0,#a3182c);--btn:light-dark(#b3122f,#c01734);--edge:light-dark(#b98500,#1c040a);--flag:light-dark(#1f6fb8,#3d8fd6)}
 :root[data-c=ocean]{--bg:light-dark(#9fdcee,#06304a);--ink:light-dark(#062a3f,#dff4ff);--paper:light-dark(#ffffff,#031b2b);--line:light-dark(#b9d5de,#2b566f);--bold:light-dark(#062a3f,#7fd6f7);--mine:light-dark(#00588f,#7fd6f7);--peer:light-dark(#e2f4fa,#0b2c42);--same:light-dark(#a5dbf2,#0d4a6b);--sel:light-dark(#00588f,#7fd6f7);--onsel:light-dark(#ffffff,#031b2b);--bad:light-dark(#ffb9b0,#a3182c);--btn:light-dark(#00588f,#00679f);--edge:light-dark(#4f9db5,#01111c);--flag:light-dark(#ff8a5c,#ff8a5c)}
 :root[data-c=garden]{--bg:light-dark(#b5dd8a,#17361a);--ink:light-dark(#16300f,#eaf8dc);--paper:light-dark(#ffffff,#0b1f0d);--line:light-dark(#c8d8bb,#3d6140);--bold:light-dark(#16300f,#b5e67f);--mine:light-dark(#1f6a1f,#b5e67f);--peer:light-dark(#eaf6dc,#17301a);--same:light-dark(#c9e8a2,#2b5a24);--sel:light-dark(#1f6a1f,#b5e67f);--onsel:light-dark(#ffffff,#0b1f0d);--bad:light-dark(#ffb9b0,#a3182c);--btn:light-dark(#1f6a1f,#2a7a2a);--edge:light-dark(#75a04a,#061207);--flag:light-dark(#e0457b,#ff7fa8)}
 :root[data-c=berry]{--bg:light-dark(#f7b3cb,#4a0f33);--ink:light-dark(#3d0a26,#ffe2ee);--paper:light-dark(#ffffff,#260618);--line:light-dark(#e3c4d1,#6e3254);--bold:light-dark(#3d0a26,#ff9fc6);--mine:light-dark(#a3105c,#ff9fc6);--peer:light-dark(#fde9f0,#3a0c28);--same:light-dark(#fbc6da,#7a2055);--sel:light-dark(#a3105c,#ff9fc6);--onsel:light-dark(#ffffff,#260618);--bad:light-dark(#ffc27a,#a02a00);--btn:light-dark(#a3105c,#b51a6a);--edge:light-dark(#c0708f,#160310);--flag:light-dark(#5b3fa8,#a58bff)}
 :root[data-c=sunset]{--bg:light-dark(#ff9c6e,#4d1d0a);--ink:light-dark(#3a1204,#ffe9dc);--paper:light-dark(#ffffff,#260c03);--line:light-dark(#e2cabf,#714029);--bold:light-dark(#3a1204,#ffae80);--mine:light-dark(#942c00,#ffae80);--peer:light-dark(#ffece2,#3a1509);--same:light-dark(#ffceb0,#78330f);--sel:light-dark(#942c00,#ffae80);--onsel:light-dark(#ffffff,#260c03);--bad:light-dark(#ffaebf,#a3123f);--btn:light-dark(#942c00,#a83a08);--edge:light-dark(#bd5e31,#160601);--flag:light-dark(#6a2b86,#c58be0)}
 :root[data-c=stone]{--bg:light-dark(#dedede,#262626);--ink:light-dark(#1c1c1c,#f1f1f1);--paper:light-dark(#ffffff,#121212);--line:light-dark(#c4c4c4,#4c4c4c);--bold:light-dark(#1c1c1c,#cfcfcf);--mine:light-dark(#274690,#9fc0ff);--peer:light-dark(#eeeeee,#222222);--same:light-dark(#c6d4f0,#3b4a66);--sel:light-dark(#274690,#9fc0ff);--onsel:light-dark(#ffffff,#121212);--bad:light-dark(#ffb9b0,#a3182c);--btn:light-dark(#274690,#3558a8);--edge:light-dark(#a0a0a0,#050505);--flag:light-dark(#7a7a7a,#8a8a8a)}
+:root[data-c=fantastic]{--bg:light-dark(#d3f1fb,#2a1033);--ink:light-dark(#1b1020,#ffffff);--paper:light-dark(#ffffff,#160d1b);--line:light-dark(#d8cbdd,#57405f);--bold:light-dark(#000000,#ffffff);--mine:light-dark(#750787,#ffafc8);--peer:light-dark(#eaf8fc,#2b1a36);--same:light-dark(#ffd3e2,#5a2a66);--sel:light-dark(#750787,#ffafc8);--onsel:light-dark(#ffffff,#2d0334);--bad:light-dark(#ffc27a,#a3182c);--btn:light-dark(#750787,#8f1fa3);--edge:light-dark(#83b7c6,#0a040d);--flag:light-dark(#008026,#74d7ee)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root.hc{--bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--paper:light-dark(#fff,#000);--line:light-dark(#555,#aaa);--bold:light-dark(#000,#fff);--mine:light-dark(#0033cc,#ffe100);--peer:light-dark(#e6e6e6,#2b2b2b);--same:light-dark(#ffd400,#00529c);--sel:light-dark(#0033cc,#ffe100);--onsel:light-dark(#fff,#000);--bad:light-dark(#ff9d9d,#b00020);--btn:light-dark(#0033cc,#0b4fd6);--edge:light-dark(#000,#fff)}
 .hc #levels,.hc #pad button,.hc .alt,.hc details{border:2px solid var(--ink)}
@@ -62,6 +65,7 @@ header{display:flex;align-items:center;gap:2px}
 <div id="top">
 <header><div id="ttl"><h1>Huzzah Sudoku</h1><div id="stat"><span id="today"></span><span id="time"></span></div></div>
 <button class="ic" id="snd" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/><path class="x" d="M3 3l18 18"/></svg></button>
+<button class="ic" id="fbb" data-do="feedback" aria-label="Feedback"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg></button>
 <button class="ic" id="helpb" aria-label="Help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9.5a3 3 0 1 1 4.2 2.7c-.8.4-1.2.9-1.2 1.8M12 17.2v.1"/></svg></button>
 <button class="ic" id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg></button></header>
 <div id="levels"><button data-l="mini">Mini</button><button data-l="easy">Easy</button><button data-l="medium">Medium</button><button data-l="hard">Hard</button></div>
@@ -150,14 +154,19 @@ details p{padding:0 20px 14px;font-weight:400}
 <div id="best"></div>
 <div class="col">
 <button class="big" id="resume">Keep playing</button>
-<button class="alt" id="newb" hidden>An update is ready</button>
+<button class="alt" id="newb" data-do="news" hidden>An update is ready</button>
 <button class="alt" id="instm" hidden>Set up on your phone</button>
 <button class="alt" id="lookb">Colors and text</button>
-<details id="set"><summary>Settings</summary><button class="alt sw" data-opt="snd"><span>Sound</span><i></i></button><button class="alt sw" data-opt="bad"><span>Mark wrong numbers</span><i></i></button><button class="alt sw" data-opt="clean"><span>Tidy notes as I fill</span><i></i></button><button class="alt sw" data-opt="time"><span>Show the timer</span><i></i></button></details>
+<button class="alt" id="setb">Settings</button>
 <details><summary>This puzzle</summary><button class="alt" id="allnotes">Pencil in every possible note</button><button class="alt" id="restart">Start this puzzle over</button></details>
-<button class="alt" id="menuhelp">Help and walkthrough</button>
+<div class="two"><button class="alt" id="menuhelp">Help</button><button class="alt" data-do="feedback">Feedback</button><button class="alt" data-do="share">Share</button><button class="alt" data-do="credits">Credits</button></div>
 </div></section>
+<section class="sheet" id="prefs" role="dialog" aria-modal="true" aria-labelledby="prefsh" hidden>
+<h2 id="prefsh" style="font-size:40px">Settings</h2>
+<div class="col group"><button class="alt sw" data-opt="snd"><span>Sound</span><i></i></button><button class="alt sw" data-opt="bad"><span>Mark wrong numbers</span><i></i></button><button class="alt sw" data-opt="clean"><span>Tidy notes as I fill</span><i></i></button><button class="alt sw" data-opt="time"><span>Show the timer</span><i></i></button><button class="alt sw" data-opt="say" id="sayb"><span>Say squares and numbers</span><i></i></button><button class="alt" id="bksave">Save a backup</button><label class="alt filel">Bring back a backup<input type="file" id="bkload" accept=".json,application/json"></label></div><div class="col"><button class="big" id="prefsdone">Done</button></div></section>
 <style>
+.group{gap:0;border-radius:12px;overflow:hidden}.group>*{border-radius:0;min-height:52px}.group>*+*{border-top:1px solid var(--line)}
+#lookcol details{background:none;border:0!important}#lookcol summary{background:var(--paper);min-height:46px}#lookcol .pick{padding-top:8px}#lookcol details .alt{border-radius:12px;border:0!important;margin-top:8px}
 .pick{display:grid;gap:8px;border:0;margin:0;padding:0;width:100%}
 .lab{text-align:left;font-weight:700;margin:6px 0 -2px}
 .pick button{background:var(--paper);border-radius:12px;min-height:48px;padding:6px 8px;border:3px solid transparent;font-size:15px}
@@ -167,44 +176,27 @@ details p{padding:0 20px 14px;font-weight:400}
 #look{grid-auto-rows:max-content}
 .p3{grid-template-columns:repeat(3,minmax(0,1fr))}.p4{grid-template-columns:repeat(4,minmax(0,1fr))}.p2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .sw3{display:flex;height:30px;border-radius:7px;overflow:hidden;border:1.5px solid var(--ink);margin-bottom:4px}.sw3 b{flex:1}
-#look .mb{--b:396px;margin:auto}#look .mb .c{font-size:calc(25px*var(--z))}#look .mb .n{font-size:calc(12px*min(var(--z),1.16))}
+#look .mb{--b:396px;margin:auto;grid-template:repeat(3,38px)/repeat(3,38px)}#look .mb .c{font-size:calc(25px*var(--z))}#look .mb .n{font-size:calc(12px*min(var(--z),1.16))}
 #lookcol{width:min(360px,90cqw)}
+.pride{background:linear-gradient(90deg,#fff 0 9.09%,#ffafc8 0 18.18%,#74d7ee 0 27.27%,#613915 0 36.36%,#000 0 45.45%,#e40303 0 54.54%,#ff8c00 0 63.63%,#ffed00 0 72.72%,#008026 0 81.81%,#004dff 0 90.9%,#750787 0)}
+.filel{position:relative;display:grid;place-items:center;cursor:pointer;border-top:1px solid var(--line)}.filel input{position:absolute;inset:0;opacity:0;cursor:pointer}.filel:focus-within{outline:3px solid var(--ink)}
+.rd{position:absolute;top:10px;right:8px}.rd.on{background:var(--btn);color:#fff}.two .alt,.two .big{padding:0 8px}
+@media (max-width:359px){.ic{width:38px}}
 </style>
 <section class="sheet" id="look" role="dialog" aria-modal="true" aria-labelledby="lookh" hidden>
 <h2 id="lookh" style="font-size:36px">Colors and text</h2>
 <div class="mb" id="sample" aria-hidden="true"></div>
 <div class="col" id="lookcol">
-<div class="lab" id="l1">Colors</div><div class="pick p3" role="group" aria-labelledby="l1" data-o="color"><button data-v="tournament" data-c="tournament"><span class="sw3" aria-hidden="true"><b style="background:light-dark(#f7bb1d,#4a1020)"></b><b style="background:light-dark(#ffffff,#24080f)"></b><b style="background:light-dark(#b3122f,#ffc94a)"></b></span><span class="nm">Tournament</span></button><button data-v="ocean" data-c="ocean"><span class="sw3" aria-hidden="true"><b style="background:light-dark(#9fdcee,#06304a)"></b><b style="background:light-dark(#ffffff,#031b2b)"></b><b style="background:light-dark(#00588f,#7fd6f7)"></b></span><span class="nm">Ocean</span></button><button data-v="garden" data-c="garden"><span class="sw3" aria-hidden="true"><b style="background:light-dark(#b5dd8a,#17361a)"></b><b style="background:light-dark(#ffffff,#0b1f0d)"></b><b style="background:light-dark(#1f6a1f,#b5e67f)"></b></span><span class="nm">Garden</span></button><button data-v="berry" data-c="berry"><span class="sw3" aria-hidden="true"><b style="background:light-dark(#f7b3cb,#4a0f33)"></b><b style="background:light-dark(#ffffff,#260618)"></b><b style="background:light-dark(#a3105c,#ff9fc6)"></b></span><span class="nm">Berry</span></button><button data-v="sunset" data-c="sunset"><span class="sw3" aria-hidden="true"><b style="background:light-dark(#ff9c6e,#4d1d0a)"></b><b style="background:light-dark(#ffffff,#260c03)"></b><b style="background:light-dark(#942c00,#ffae80)"></b></span><span class="nm">Sunset</span></button><button data-v="stone" data-c="stone"><span class="sw3" aria-hidden="true"><b style="background:light-dark(#dedede,#262626)"></b><b style="background:light-dark(#ffffff,#121212)"></b><b style="background:light-dark(#274690,#9fc0ff)"></b></span><span class="nm">Stone</span></button></div>
-<div class="lab" id="l2">Light or dark</div><div class="pick p3" role="group" aria-labelledby="l2" data-o="mode"><button data-v="auto">Auto</button><button data-v="light">Light</button><button data-v="dark">Dark</button></div>
-<div class="lab" id="l3">Number size</div><div class="pick p2" role="group" aria-labelledby="l3" data-o="size"><button data-v="0">Small</button><button data-v="1">Medium</button><button data-v="2">Large</button><button data-v="3">Extra large</button></div>
-<div class="lab" id="l4">Font</div><div class="pick p2" role="group" aria-labelledby="l4" data-o="font"><button data-v="clean" style="font-family:Figtree,system-ui,sans-serif">Clean 1234</button><button data-v="round" style="font-family:Nunito,ui-rounded,sans-serif">Round 1234</button><button data-v="book" style="font-family:Bitter,Georgia,serif">Book 1234</button><button data-v="clear" style="font-family:'Atkinson Hyperlegible',Verdana,sans-serif">Easy to read 1234</button><button data-v="wide" style="font-family:Lexend,Verdana,sans-serif">Wide 1234</button></div>
-<button class="alt sw" id="hcb"><span>High contrast</span><i></i></button>
-<button class="big" id="lookdone">Done</button>
-<button class="lnk" id="lookreset">Back to the original look</button>
-</div></section>
-<section class="sheet" id="help" role="dialog" aria-modal="true" aria-labelledby="helph" hidden>
-<h2 id="helph">Help</h2>
-<div class="col">
-<button class="big" id="showtour">Show me the walkthrough</button>
-<details name="h"><summary>The rules</summary><p>Fill every empty square so that each row, each column and each 3 by 3 box holds the numbers 1 to 9 once. Mini is smaller: the numbers 1 to 6, in boxes three wide and two tall. Every puzzle has just one answer, and you never have to guess.</p></details>
-<details name="h"><summary>Filling squares</summary><p>Tap a square, then a number. Tap the same number again, or the eraser, to take it out. Undo steps back as far as you like. The small ×3 beside a number means three are left to place, and a check mark means they’re all in.</p></details>
-<details name="h"><summary>Using notes</summary><p>Turn Notes on to pencil small numbers into a square. Tap a note’s number again to remove it. Turn Notes off to place your answer. The pause screen can pencil in every possible note for you.</p></details>
-<details name="h"><summary>When you’re stuck</summary><p>Look for a row, column or box that is nearly full. Or tap a number already on the board to light up every match, then find a box where only one spot is left for it. In Hard, look for two squares in a box with the same two notes: those numbers belong there and nowhere else in that box. Hint fills one square; puzzles with hints don’t count for best times.</p></details>
-<details name="h"><summary>Levels</summary><p>Mini is a quick 6 by 6 puzzle using 1 to 6. Easy starts with 38 numbers and Medium with about 30. Hard starts with about 25 and needs notes. Each level keeps its own puzzle, so you can switch and come back.</p></details>
-<details name="h"><summary>Sound, colors and text</summary><p>The music note turns all sound on or off. Under Pause, Colors and text has six color themes, light and dark, four number sizes, five fonts and high contrast. Settings can hide the timer. Wrong numbers get a wavy underline as well as a color.</p></details>
-<details name="h"><summary>Keyboard and saving</summary><p>Arrow keys move, 1 to 9 fill, Backspace erases, N is notes, Z is undo, P pauses. Your puzzles, times and settings save by themselves on this device only.</p></details>
-<details name="h"><summary>Updates</summary><p>The game looks for updates when you open it online. When one is ready you’ll see what it brings, and it installs only when you tap Update now. If you’re in the middle of a puzzle, a dot on the Pause button waits instead. Your puzzles, times and settings stay put.</p></details>
-<button class="alt" id="insth">Set up on your phone</button>
-<button class="alt" id="newsb">What’s new</button>
-<button class="alt" id="helpback">Back to the puzzle</button>
+<details name="lk" open><summary id="l1">Colors</summary><div class="pick p3" role="group" aria-labelledby="l1" data-o="color"><button data-v="tournament" data-c="tournament"><span class="sw3" aria-hidden="true"><b style="background:light-dark(#f7bb1d,#4a1020)"></b><b style="background:light-dark(#ffffff,#24080f)"></b><b style="background:light-dark(#b3122f,#ffc94a)"></b></span><span class="nm">Tournament</span></button><button data-v="ocean" data-c="ocean"><span class="sw3" aria-hidden="true"><b style="background:light-dark(#9fdcee,#06304a)"></b><b style="background:light-dark(#ffffff,#031b2b)"></b><b style="background:light-dark(#00588f,#7fd6f7)"></b></span><span class="nm">Ocean</span></button><button data-v="garden" data-c="garden"><span class="sw3" aria-hidden="true"><b style="background:light-dark(#b5dd8a,#17361a)"></b><b style="background:light-dark(#ffffff,#0b1f0d)"></b><b style="background:light-dark(#1f6a1f,#b5e67f)"></b></span><span class="nm">Garden</span></button><button data-v="berry" data-c="berry"><span class="sw3" aria-hidden="true"><b style="background:light-dark(#f7b3cb,#4a0f33)"></b><b style="background:light-dark(#ffffff,#260618)"></b><b style="background:light-dark(#a3105c,#ff9fc6)"></b></span><span class="nm">Berry</span></button><button data-v="sunset" data-c="sunset"><span class="sw3" aria-hidden="true"><b style="background:light-dark(#ff9c6e,#4d1d0a)"></b><b style="background:light-dark(#ffffff,#260c03)"></b><b style="background:light-dark(#942c00,#ffae80)"></b></span><span class="nm">Sunset</span></button><button data-v="stone" data-c="stone"><span class="sw3" aria-hidden="true"><b style="background:light-dark(#dedede,#262626)"></b><b style="background:light-dark(#ffffff,#121212)"></b><b style="background:light-dark(#274690,#9fc0ff)"></b></span><span class="nm">Stone</span></button><button data-v="fantastic" data-c="fantastic"><span class="sw3 pride" aria-hidden="true"></span><span class="nm">Fantastic</span></button></div></details>
+<details name="lk"><summary id="l2">Light, dark and contrast</summary><div class="pick p3" role="group" aria-labelledby="l2" data-o="mode"><button data-v="auto">Auto</button><button data-v="light">Light</button><button data-v="dark">Dark</button></div><button class="alt sw" id="hcb"><span>High contrast</span><i></i></button></details>
+<details name="lk"><summary id="l3">Number size</summary><div class="pick p2" role="group" aria-labelledby="l3" data-o="size"><button data-v="0">Small</button><button data-v="1">Medium</button><button data-v="2">Large</button><button data-v="3">Extra large</button></div></details>
+<details name="lk"><summary id="l4">Font</summary><div class="pick p2" role="group" aria-labelledby="l4" data-o="font"><button data-v="clean" style="font-family:Figtree,system-ui,sans-serif">Clean 1234</button><button data-v="round" style="font-family:Nunito,ui-rounded,sans-serif">Round 1234</button><button data-v="book" style="font-family:Bitter,Georgia,serif">Book 1234</button><button data-v="clear" style="font-family:'Atkinson Hyperlegible',Verdana,sans-serif">Easy to read 1234</button><button data-v="wide" style="font-family:Lexend,Verdana,sans-serif">Wide 1234</button></div>
+</details>
+<div class="two"><button class="alt" id="lookreset">Original look</button><button class="big" id="lookdone">Done</button></div>
 </div></section>
 <style>
-#news{grid-auto-rows:max-content}#newslist{width:min(360px,88cqw);text-align:left}#newslist h3{margin:0 0 4px;font-size:16px}#newslist ul{margin:0 0 16px;padding:14px 16px 14px 34px;background:var(--paper);border-radius:12px;font-weight:400}#newslist li+li{margin-top:8px}
 #pause{position:relative}#pause.dot::after{content:"";position:absolute;top:6px;right:5px;width:12px;height:12px;border-radius:50%;background:var(--btn);border:2px solid #fff}
 </style>
-<section class="sheet" id="news" role="dialog" aria-modal="true" aria-labelledby="newsh" hidden>
-<h2 id="newsh" style="font-size:40px"></h2><p id="newsp"></p><div id="newslist"></div>
-<div class="col"><button class="big" id="newsgo"></button><button class="alt" id="newslater"></button></div></section>
 <style>
 #setup{grid-auto-rows:max-content}#setup .big[hidden]{display:none}
 #setsteps{list-style:none;margin:0;padding:0;display:grid;gap:8px;width:min(360px,90cqw);text-align:left;counter-reset:s}
@@ -236,305 +228,11 @@ details p{padding:0 20px 14px;font-weight:400}
 <g class="fl"><path d="M50 88 128 68V152L89 136 50 172z" fill="#b3122f"/><path d="M89 78v58l39 16V68z" fill="#7d0a20"/><path d="m89 88 6 13 14 1-10 10 3 14-13-7-13 7 3-14-10-10 14-1z" fill="#ffd766"/></g></g></g></defs>
 <use href="#trum" transform="translate(222 10)"/><use href="#trum" transform="translate(218 10) scale(-1 1)"/></svg>
 <h2 id="winh">Huzzah!</h2><p id="winp"></p>
-<div class="col"><button class="big" id="again">Next puzzle</button><button class="alt" id="replay">Hear the fanfare</button></div></section>
+<div class="col"><button class="big" id="again">Next puzzle</button><div class="two"><button class="alt" id="brag">Share my result</button><button class="alt" id="replay">Hear the fanfare</button></div></div></section>
 </div>
 <audio id="fan" src="fanfare.mp3" preload="auto"></audio>
-<script src="version.js"></script>
-<script>
-/* ---- puzzle maker: digs numbers out only while pure logic still solves it, so every puzzle has one answer and never needs a guess ---- */
-// GEO[81] is the 9 by 9 grid; GEO[36] is Mini, 6 by 6 with boxes three wide and two tall
-const geo=(N,W,H)=>{const UNITS=[],PEERS=[],all=[...Array(N).keys()];
-  for(const i of all){const top=Math.floor(i/H)*H,left=i%H*W;
-    UNITS.push(all.map(j=>i*N+j),all.map(j=>j*N+i),all.map(j=>(top+Math.floor(j/W))*N+left+j%W))}
-  for(let i=0;i<N*N;i++)PEERS.push([...new Set(UNITS.filter(u=>u.includes(i)).flat())].filter(j=>j!==i));
-  return{N,W,H,ALL:(1<<N)-1,DIG:all.map(i=>i+1),UNITS,PEERS,BOXES:UNITS.filter((_,k)=>k%3===2),LINES:UNITS.filter((_,k)=>k%3!==2)}};
-const GEO={81:geo(9,3,3),36:geo(6,3,2)};
-const bits=m=>{let n=0;while(m){m&=m-1;n++}return n};
-const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-// tier 1: last spot in a box. tier 2: any single. tier 3: locked numbers and pairs too.
-function logic(p,tier){
-  const {N,ALL,UNITS,PEERS,BOXES,LINES}=GEO[p.length],Z=N*N,g=p.slice(),m=Array(Z).fill(ALL);let left=Z;
-  const put=(i,b)=>{g[i]=32-Math.clz32(b);m[i]=0;left--;for(const q of PEERS[i])m[q]&=~b};
-  for(let i=0;i<Z;i++)if(p[i])put(i,1<<p[i]-1);
-  const only=us=>{let hit=false;for(const u of us)for(let b=1;b<=ALL;b<<=1){let at=-1,n=0;for(const i of u)if(m[i]&b){at=i;n++}if(n===1){put(at,b);hit=true}}return hit};
-  const drop=(i,b)=>{if(m[i]&b){m[i]&=~b;return true}return false};
-  while(left){
-    if(only(BOXES))continue;
-    if(tier<2)return null;
-    if(only(LINES))continue;
-    let hit=false;
-    for(let i=0;i<Z;i++)if(m[i]&&bits(m[i])===1){put(i,m[i]);hit=true}
-    if(hit)continue;
-    if(tier<3)return null;
-    for(const [A,B] of [[BOXES,LINES],[LINES,BOXES]])for(const u of A)for(let b=1;b<=ALL;b<<=1){
-      const s=u.filter(i=>m[i]&b);if(s.length<2||s.length>3)continue;
-      for(const v of B)if(s.every(i=>v.includes(i)))for(const i of v)if(!s.includes(i)&&drop(i,b))hit=true}
-    for(const u of UNITS){
-      const two=u.filter(i=>bits(m[i])===2);
-      for(const a of two)for(const c of two)if(a<c&&m[a]===m[c]){const k=m[a];for(const i of u)if(i!==a&&i!==c&&drop(i,k))hit=true}
-      for(let x=1;x<=ALL;x<<=1)for(let y=x<<1;y<=ALL;y<<=1){
-        const X=u.filter(i=>m[i]&x),Y=u.filter(i=>m[i]&y);
-        if(X.length===2&&Y.length===2&&X[0]===Y[0]&&X[1]===Y[1])for(const i of X)if(drop(i,ALL&~(x|y)))hit=true}}
-    if(!hit)return null;
-  }
-  return g;
-}
-function fullGrid(Z){
-  const {ALL,DIG,PEERS}=GEO[Z],g=Array(Z).fill(0);
-  const go=()=>{let best=-1,bm=0,bn=10;
-    for(let i=0;i<Z;i++)if(!g[i]){let k=ALL;for(const q of PEERS[i])if(g[q])k&=~(1<<g[q]-1);const n=bits(k);if(n<bn){best=i;bm=k;bn=n;if(n<2)break}}
-    if(best<0)return true;
-    for(const d of shuffle(DIG.slice()))if(bm&1<<d-1){g[best]=d;if(go())return true}
-    g[best]=0;return false};
-  go();return g}
-const SPEC={mini:{tier:2,keep:12,size:36},easy:{tier:1,keep:38},medium:{tier:2,keep:30},hard:{tier:3,keep:25}};
-function make(level){
-  const {tier,keep,size=81}=SPEC[level];let last;
-  for(let t=0;t<40;t++){
-    const sol=fullGrid(size),p=sol.slice();let n=size;
-    for(const i of shuffle([...Array(size).keys()])){if(n<=keep)break;const v=p[i];p[i]=0;if(logic(p,tier))n--;else p[i]=v}
-    last={p,sol};
-    if(level!=='hard'?n<=keep+2:!logic(p,2))break;
-  }
-  return last}
-</script>
-<script>{
-const $=i=>document.getElementById(i),KEY='huzzah-sudoku-1',LV=['mini','easy','medium','hard'],cap=s=>s[0].toUpperCase()+s.slice(1);
-const fresh=l=>{const {p,sol}=make(l);return{p,sol,v:p.slice(),n:p.map(()=>0),u:[],t:0,h:0,done:false}};
-const LOOK={color:'tournament',mode:'auto',size:1,font:'clean',hc:false};
-let S,sel=-1,noteMode=false,open='',yes=null,popAt=-1,toastT;
-const day=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
-const G=()=>S.games[S.level],Q=()=>GEO[G().p.length];
-const clock=t=>{const h=Math.floor(t/3600),m=Math.floor(t/60)%60,s=String(t%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+s:m+':'+s};
-const count=()=>S.today.d===day()?S.today.n:0;
+<div id="update" role="status"></div><dialog id="sheet" aria-labelledby="sheet-title"></dialog><div id="ktoast" role="status" aria-live="polite"></div><div id="say" class="sr" role="status" aria-live="assertive"></div>
+<script src="version.js"></script><script src="kit.js"></script><script src="maker.js"></script><script src="game.js"></script>
 
-let cells=[];
-function grid(){const {N}=Q();if(cells.length===N*N)return;
-  $('board').innerHTML=G().p.map((_,i)=>`<button class="c" data-i="${i}" tabindex="-1"></button>`).join('');cells=[...$('board').children];
-  $('app').classList.toggle('mini',N===6);for(const b of $('pad').querySelectorAll('[data-n]'))b.hidden=+b.dataset.n>N}
-$('pad').innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<button data-n="${n}">${n}<small></small></button>`).join('')+'<button id="erase" aria-label="Erase"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M9 5h12v14H9l-6-7zM12 9l6 6M18 9l-6 6"/></svg></button>';
 
-function draw(){
-  grid();const g=G(),{N,W,H,DIG,PEERS}=Q(),sv=sel>=0?g.v[sel]:0,peers=sel>=0?PEERS[sel]:[];
-  cells.forEach((el,i)=>{
-    const v=g.v[i],c=i%N,r=Math.floor(i/N),k=['c'];
-    if(c===N-1)k.push('x');else if(c%W===W-1)k.push('r');if(r===N-1)k.push('y');else if(r%H===H-1)k.push('d');
-    if(!g.p[i])k.push('mine');
-    if(peers.includes(i))k.push('peer');if(v&&v===sv)k.push('same');
-    const clash=v&&PEERS[i].some(q=>g.v[q]===v);
-    if(v&&!g.p[i]&&(clash||S.opt.bad&&v!==g.sol[i]))k.push('bad');
-    if(i===sel)k.push('sel');if(i===popAt)k.push('pop');
-    el.className=k.join(' ');
-    el.innerHTML=v?v:g.n[i]?'<span class="n">'+DIG.map(d=>g.n[i]&1<<d-1?`<span class="${d===sv?'hit':''}">${d}</span>`:'<span></span>').join('')+'</span>':'';
-    el.setAttribute('aria-label',`Row ${r+1}, column ${c+1}, ${v||'empty'}`);
-  });popAt=-1;
-  for(const b of $('pad').querySelectorAll('[data-n]')){const left=N-g.v.filter(x=>x===+b.dataset.n).length;b.lastChild.textContent=left>0?'×'+left:'✓';b.setAttribute('aria-label',b.dataset.n+', '+(left>0?left+' left':'all placed'));b.classList.toggle('done',left<=0)}
-  $('pad').classList.toggle('note',noteMode);
-  $('notes').setAttribute('aria-pressed',noteMode);$('notes').lastChild.textContent=noteMode?'Notes on':'Notes off';
-  $('undo').style.opacity=g.u.length?1:.45;
-  for(const b of $('levels').children)b.setAttribute('aria-pressed',b.dataset.l===S.level);
-  $('today').textContent='Solved today: '+count();$('time').textContent=clock(g.t);
-  $('snd').classList.toggle('off',!S.opt.snd);$('snd').setAttribute('aria-label',S.opt.snd?'Sound is on':'Sound is off');
-  $('time').hidden=!S.opt.time;
-  dress();
-}
-function dress(){const R=document.documentElement,o=S.opt;R.dataset.c=o.color;R.dataset.z=o.size;R.dataset.f=o.font;R.style.colorScheme=o.mode==='auto'?'':o.mode;R.classList.toggle('hc',o.hc);document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.body).backgroundColor;
-  for(const g of document.querySelectorAll('[data-o]'))for(const b of g.children)b.setAttribute('aria-pressed',b.dataset.v===String(o[g.dataset.o]));
-  $('hcb').lastChild.textContent=o.hc?'On':'Off';$('hcb').setAttribute('aria-pressed',o.hc)}
-// short sounds, made on the spot; all silent while sound is off
-let ac;
-function beep(f,d=.12,at=0,type='triangle',vol=.14){if(!S.opt.snd)return;try{ac??=new (window.AudioContext||webkitAudioContext)();if(ac.state==='suspended')ac.resume();
-  const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.value=f;v.gain.setValueAtTime(vol,t);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+d)}catch{}}
-const SFX={place(){beep(523);beep(784,.14,.06)},note(){beep(1100,.05,0,'sine',.1)},erase(){beep(300,.09);beep(220,.1,.06)},wrong(){beep(165,.2,0,'square',.05);beep(139,.25,.12,'square',.05)},line(){[523,659,784,1047].forEach((f,i)=>beep(f,.18,.05+i*.07))},num(at=0){[784,988,1175,1568,1175,1568].forEach((f,i)=>beep(f,.24,at+.05+i*.085,'sine',.17))},on(){[466,587,698].forEach((f,i)=>beep(f,.2,i*.09,'sawtooth',.06))}};
-function setSound(on){S.opt.snd=on;if(on)SFX.on();else{$('fan').pause();const b=$('snd');b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash')}draw();save()}
-function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,1900)}
-function show(id){hush();for(const s of['menu','ask','win','help','tour','look','news','setup'])$(s).hidden=s!==id;open=id;$('app').inert=!!id;if(id){$(id).scrollTop=0;$(id).querySelector('.big:not([hidden]),.alt').focus({preventScroll:true})}}
-const mark=()=>{const g=G();g.u.push([g.v.slice(),g.n.slice()]);if(g.u.length>200)g.u.shift()};
-function place(i,d){const g=G();g.v[i]=d;g.n[i]=0;popAt=i;if(S.opt.clean)for(const q of Q().PEERS[i])g.n[q]&=~(1<<d-1)}
-function chime(i){const g=G(),right=k=>g.v[k]===g.sol[k];if(g.v.every((v,k)=>right(k)))return;
-  if(!right(i))return S.opt.bad?SFX.wrong():SFX.place();
-  const line=Q().UNITS.some(u=>u.includes(i)&&u.every(right)),all=g.sol.every((d,k)=>d!==g.v[i]||g.v[k]===d); // every one of this number is in
-  if(line)SFX.line();if(all)SFX.num(line?.4:0);if(!line&&!all)SFX.place()}
-function enter(d){
-  const g=G();if(open||g.done||d>Q().N)return;
-  if(sel<0)return toast('Tap a square first, then a number');
-  if(g.p[sel])return toast('That number came with the puzzle');
-  if(noteMode){if(g.v[sel])return toast('Erase the number to add notes');mark();g.n[sel]^=1<<d-1;SFX.note()}
-  else{mark();if(g.v[sel]===d){g.v[sel]=0;SFX.erase()}else{place(sel,d);chime(sel)}}
-  after()}
-function after(){
-  const g=G();draw();save();
-  if(g.v.every((v,i)=>v===g.sol[i]))win();
-  else if(g.v.every(Boolean))toast('Board is full, but something isn’t right yet')}
-function erase(){const g=G();if(open||g.done||sel<0||g.p[sel]||!(g.v[sel]||g.n[sel]))return;mark();g.v[sel]=0;g.n[sel]=0;SFX.erase();after()}
-function undo(){const g=G(),u=g.u.pop();if(open||!u)return;[g.v,g.n]=u;SFX.note();after()}
-function hint(){
-  const g=G();if(open||g.done)return;
-  let i=sel;if(i<0||g.v[i]===g.sol[i]){ // nothing useful selected: pick the open square with the fewest choices
-    let bn=99;g.v.forEach((v,k)=>{if(v===g.sol[k])return;const n=Q().N-new Set(Q().PEERS[k].map(q=>g.v[q]).filter(Boolean)).size;if(n<bn){bn=n;i=k}})}
-  mark();sel=i;g.h++;place(i,g.sol[i]);chime(i);after()}
-function start(l){S.level=l;S.games[l]=fresh(l);sel=-1;noteMode=false;show('');draw();save()}
-function sound(){const a=$('fan');a.currentTime=0;a.play().catch(()=>{})}
-function win(){
-  const g=G();if(g.done)return;g.done=true;sel=-1;
-  if(S.today.d!==day())S.today={d:day(),n:0};S.today.n++;S.total++;S.by[S.level]=(S.by[S.level]||0)+1;
-  const best=S.best[S.level],rec=!g.h&&(!best||g.t<best);if(rec)S.best[S.level]=g.t;
-  if(S.opt.snd)sound();draw();save();winShow(rec&&best);confetti()}
-function winShow(rec){const g=G();
-  $('winp').textContent=`${cap(S.level)} puzzle solved in ${clock(g.t)}${g.h?` with ${g.h} hint${g.h>1?'s':''}`:''}. ${rec?'That’s your best time yet! ':''}${count()?`${count()} solved today.`:''}`;show('win')}
-function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  const C=['var(--btn)','#fff','var(--flag)','#ff7a1a','#ffe08a'];
-  for(let i=0;i<46;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${Math.random()*100}%;background:${C[i%5]};animation-duration:${2.4+Math.random()*2.6}s;animation-delay:${Math.random()*1.6}s`;$('win').append(e);setTimeout(()=>e.remove(),7000)}}
-function menu(title){$('menuh').textContent=typeof title==='string'?title:'Paused';$('solvedline').textContent=`${count()} solved today, ${S.total} in all.`;
-  $('best').innerHTML=LV.map(l=>`<span><b>${S.best[l]?clock(S.best[l]):'–'}</b>${cap(l)}<br>best<br>${S.by[l]||0} solved</span>`).join('');
-  $('instm').hidden=installed()||!!S.installed;opts();if(open!=='menu')show('menu')}
-function opts(){for(const b of document.querySelectorAll('[data-opt]')){const on=S.opt[b.dataset.opt];b.lastChild.textContent=on?'On':'Off';b.setAttribute('aria-pressed',!!on)}}
-// ---- walkthrough: title, words, and picture frames [cells, picked square, pressed key]; a string of notes shows small
-const TOUR=[
-['Fill the grid','Every row, every column and every 3 by 3 box needs the numbers 1 to 9, once each.',[[[5,3,8,'',7,2,1,9,'']],[[5,3,8,6,7,2,1,9,''],3],[[5,3,8,6,7,2,1,9,4],8]],[]],
-['Tap, then tap','Tap an empty square, then tap the number that goes there. A wrong number gets a red wavy line.',[[[5,3,8,'',7,2,1,9,4]],[[5,3,8,'',7,2,1,9,4],3],[[5,3,8,6,7,2,1,9,4],3,6]],[4,6]],
-['Pencil in notes','Not sure yet? Turn Notes on and tap the numbers that might fit. Turn it off to place your answer.',[[[5,'',8,'',7,2,1,9,''],3,'Notes on'],[[5,'',8,'n4',7,2,1,9,''],3,4],[[5,'',8,'n46',7,2,1,9,''],3,6]],['Notes on',4,6]],
-['Help is close by','Undo takes back a move and Hint fills a square. The question mark opens Help, and Pause has colors, fonts and number sizes.',[[[5,3,8,'',7,2,1,9,4]],[[5,3,8,6,7,2,1,9,4],3,'Hint'],[[5,3,8,'',7,2,1,9,4],3,'Undo']],['Undo','Hint']],
-['Play all you like','Mini is a quick puzzle with just 1 to 6. Easy, Medium and Hard use 1 to 9. Each keeps its own puzzle, and New deals another.',[[[1,'',3,4,'',6,'',3,''],-1,'Mini'],[['',3,8,'',7,'',1,9,''],-1,'Easy'],[['',3,'','',7,'',1,'',''],-1,'Medium'],[['','','','',7,'','','',4],-1,'Hard']],['Mini','Easy','Medium','Hard']],
-['Sound on?','Finish a puzzle to hear trumpets and a cheering crowd. The music note up top turns sound on or off any time.',null,[]]];
-let at=0,fr=0,tourT;
-const small=n=>'<span class="n">'+[1,2,3,4,5,6,7,8,9].map(d=>`<span>${n.includes(d)?d:''}</span>`).join('')+'</span>';
-function frame(){const [,,F,K]=TOUR[at];if(!F){$('pic').innerHTML='<svg viewBox="0 0 440 180" width="350" height="143"><use href="#trum" transform="translate(222 0)"/><use href="#trum" transform="translate(218 0) scale(-1 1)"/></svg>';return}
-  const [c,p=-1,k]=F[fr%F.length];
-  $('pic').innerHTML='<div class="mb">'+c.map((v,i)=>`<span class="c ${i%3===2?'x':''} ${i>5?'y':''} ${i===p?'sel':''}">${String(v)[0]==='n'?small(v):v}</span>`).join('')+'</div>'+(K.length?'<div class="mk">'+K.map(x=>`<span class="${String(x).length>1?K.length>3?'t':'w':''} ${x===k?'on':''}">${x}</span>`).join('')+'</div>':'')}
-function tour(n){const last=n===TOUR.length-1;at=n;if(open!=='tour')show('tour');hush();clearInterval(tourT);
-  $('tourh').textContent=TOUR[n][0];$('tourp').textContent=TOUR[n][1];
-  $('dots').innerHTML=TOUR.map((_,i)=>`<i class="${i===n?'on':''}"></i>`).join('');
-  $('tb').textContent=last?'Keep it quiet':'Back';$('tn').textContent=last?'Sound on':'Next';$('tb').disabled=!n;$('tb').style.opacity=n?1:.4;$('ts').textContent=last?'Go back':'Skip';
-  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;fr=calm&&TOUR[n][2]?TOUR[n][2].length-1:0;frame();
-  if(!calm&&TOUR[n][2])tourT=setInterval(()=>{fr++;frame()},1300)}
-function endTour(){clearInterval(tourT);S.tour=1;S.ver=APP.version;save();show('');if(!S.setup&&!installed()&&!S.installed)setup()}
-// read aloud in the device's own voice, where it has one
-const own=window.speechSynthesis;$('aloud').hidden=!own;
-function hush(){try{own?.cancel()}catch{}}
-function aloud(){hush();own.speak(new SpeechSynthesisUtterance(TOUR[at][0]+'. '+TOUR[at][1]))}
-function ask(h,p,y,fn){$('askh').textContent=h;$('askp').textContent=p;$('yes').textContent=y;yes=fn;show('ask')}
-
-$('board').onpointerdown=e=>{const c=e.target.closest('.c');if(!c||open)return;sel=+c.dataset.i;draw()};
-$('board').onclick=e=>{const c=e.target.closest('.c');if(c&&!open&&sel!==+c.dataset.i){sel=+c.dataset.i;draw()}};
-$('pad').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.id==='erase'?erase():enter(+b.dataset.n)};
-// ---- install setup: one tap where the browser offers it, otherwise steps for the device in hand
-const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||/Mac/.test(UA)&&navigator.maxTouchPoints>1,DROID=/Android/.test(UA);
-// links opened inside Facebook, Instagram and the like can't install anything
-const INAPP=/FBAN|FBAV|Instagram|Snapchat|TikTok|musical_ly|LinkedInApp|; wv\)/.test(UA);
-const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-let offer=null,dev=IOS?'ios':DROID?'android':'pc';
-const ICO={dots:'<svg viewBox="0 0 24 24"><path d="M12 5v.1M12 12v.1M12 19v.1" stroke-width="4"/></svg>',share:'<svg viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>',plus:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>',down:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 7v7M9 11l3 3 3-3M8 21h8"/></svg>',app:'<img src="icon-192.png" alt="">',bars:'<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',web:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>'};
-const OPEN=['app','Open Huzzah Sudoku from its new icon. It’s with your other apps.'];
-function steps(){
-  if(dev==='ios')return[...(INAPP?[['web','Copy the link below, then open it in Safari.']]:[]),['share','Tap Share. If you don’t see it, tap the three dots first.'],['plus','Scroll down and tap Add to Home Screen, then Add.'],['app','Open Huzzah Sudoku from its new icon on your Home Screen.']];
-  if(dev==='pc')return[['down','In Chrome or Edge, click the install icon at the right end of the address bar.'],['app','Click Install. The game opens in its own window.']];
-  if(INAPP)return[['web','Copy the link below, then open it in Chrome.'],['dots','Tap the three dots at the top.'],['plus','Tap Add to Home screen, then Install.'],OPEN];
-  if(/SamsungBrowser/.test(UA))return[['bars','Tap the three lines at the bottom.'],['plus','Tap Add page to, then Home screen.'],OPEN];
-  return[['dots','Tap the three dots at the top of Chrome.'],['plus','Tap Add to Home screen, then Install.'],OPEN]}
-function setup(){
-  S.setup=1;save();const one=offer&&(dev==='ios'?IOS:dev==='android'?DROID:!IOS&&!DROID),on=installed();
-  $('setp').textContent=on?'You’re all set. This is the installed game, and it works without a signal.':S.installed?'Huzzah Sudoku is installed on this device. Look for its icon with your other apps. To bring it to the front, hold the icon and drag it to your home screen.':one?'Get an icon like any other app, a full screen and puzzles without a signal. It takes one tap.':'Get an icon like any other app, a full screen and puzzles without a signal. Here’s how:';
-  const quiet=on||S.installed;$('setdev').hidden=quiet;$('setsteps').hidden=quiet||one;$('setgo').hidden=quiet||!one;$('setcopy').hidden=on;
-  for(const b of $('setdev').children)b.setAttribute('aria-pressed',b.dataset.v===dev);
-  $('setsteps').innerHTML=steps().map(([i,t])=>`<li><span>${t}</span>${ICO[i]}</li>`).join('');
-  $('setnote').textContent=quiet?'':dev==='ios'?'Install before you get far: the iPhone and iPad app starts fresh and can’t see puzzles you began in the browser.':'It’s free, with no account and no app store.'+(INAPP?'':' Puzzles you’ve started here come along.');
-  $('setcopy').textContent='Copy the game’s link';$('setdone').textContent=quiet?'Back to the puzzle':'Not now, just play';$('instm').hidden=quiet;
-  if(open!=='setup')show('setup')}
-$('setdev').onclick=e=>{const v=e.target.dataset.v;if(v){dev=v;setup()}};
-$('setgo').onclick=async()=>{if(!offer)return;const o=offer;offer=null;o.prompt();await o.userChoice.catch(()=>{});if(open==='setup')setup()};
-$('setcopy').onclick=async()=>{const u=location.href.split('#')[0].replace(/index\.html$/,'');try{await navigator.clipboard.writeText(u);$('setcopy').textContent='Copied'}catch{$('setcopy').textContent=u}};
-$('setdone').onclick=()=>{show('');if(!installed()&&!S.installed)toast('Set it up any time from Help')};
-$('instm').onclick=$('insth').onclick=setup;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();offer=e;if(S.installed){S.installed=0;save()}if(open==='setup')setup()});
-addEventListener('appinstalled',()=>{S.installed=1;offer=null;save();setup()});
-$('notes').onclick=()=>{noteMode=!noteMode;draw()};
-$('undo').onclick=undo;$('hint').onclick=hint;
-$('new').onclick=()=>{const g=G();g.u.length&&!g.done?ask('New puzzle?',`This ${S.level} puzzle will be gone for good.`,'Deal a new one',()=>start(S.level)):start(S.level)};
-$('levels').onclick=e=>{const l=e.target.dataset.l;if(!l||l===S.level)return;sel=-1;if(!S.games[l]||S.games[l].done)start(l);else{S.level=l;draw();save()}};
-$('snd').onclick=()=>{setSound(!S.opt.snd);toast(S.opt.snd?'Sound on':'Sound off')};
-$('helpb').onclick=$('menuhelp').onclick=()=>show('help');$('helpback').onclick=()=>show('');$('showtour').onclick=()=>tour(0);
-$('tn').onclick=()=>{if(at<TOUR.length-1)return tour(at+1);endTour();setSound(true)};$('tb').onclick=()=>{if(at<TOUR.length-1)return at&&tour(at-1);endTour();if(S.opt.snd)setSound(false)};
-$('ts').onclick=()=>at===TOUR.length-1?tour(at-1):endTour();$('aloud').onclick=aloud;
-$('pause').onclick=menu;$('resume').onclick=()=>show('');
-$('menu').addEventListener('click',e=>{const k=e.target.closest('[data-opt]')?.dataset.opt;if(!k)return;if(k==='snd')setSound(!S.opt.snd);else S.opt[k]=!S.opt[k];draw();save();opts()});
-$('lookb').onclick=()=>show('look');$('lookdone').onclick=()=>menu();
-$('sample').innerHTML=[['5'],['3','mine same'],['8','mine bad'],['',''],['7','mine sel'],['n24','mine peer'],['3','same'],['','x'],['6','mine']].map(([v,k=''],i)=>`<span class="c ${k} ${i%3===2?'x':''} ${i>5?'y':''}">${v[0]==='n'?small(v):v}</span>`).join('');
-$('look').addEventListener('click',e=>{const b=e.target.closest('[data-o] button');if(!b)return;const k=b.parentNode.dataset.o;S.opt[k]=k==='size'?+b.dataset.v:b.dataset.v;dress();save()});
-$('hcb').onclick=()=>{S.opt.hc=!S.opt.hc;dress();save()};
-$('lookreset').onclick=()=>{Object.assign(S.opt,LOOK);dress();save()};
-$('allnotes').onclick=()=>{const g=G();mark();g.v.forEach((v,i)=>{if(v)return;let m=Q().ALL;for(const q of Q().PEERS[i])if(g.v[q])m&=~(1<<g.v[q]-1);g.n[i]=m});show('');draw();save();toast('Notes filled in. Undo takes them back')};
-$('restart').onclick=()=>ask('Start over?','All your numbers and notes on this puzzle will be cleared.','Start over',()=>{const g=G();Object.assign(g,{v:g.p.slice(),n:g.p.map(()=>0),u:[],t:0,h:0});sel=-1;show('');draw();save()});
-$('yes').onclick=()=>yes();$('no').onclick=()=>show('');
-$('again').onclick=()=>{$('fan').pause();start(S.level)};$('replay').onclick=sound;
-addEventListener('keydown',e=>{if(e.key==='Escape'&&open&&open!=='win'){open==='tour'?endTour():show('');return}if(open||e.ctrlKey&&e.key!=='z'||e.metaKey&&e.key!=='z')return;
-  if(/^[1-9]$/.test(e.key))enter(+e.key);else if(e.key==='Backspace'||e.key==='Delete'||e.key==='0')erase();
-  else if(e.key==='n')$('notes').click();else if(e.key==='z')undo();else if(e.key==='p'){e.preventDefault();menu()}
-  else if(e.key.startsWith('Arrow')){e.preventDefault();const {N}=Q();if(sel<0)sel=0;else{const r=Math.floor(sel/N),c=sel%N,k=e.key;sel=k==='ArrowUp'?(r+N-1)%N*N+c:k==='ArrowDown'?(r+1)%N*N+c:k==='ArrowLeft'?r*N+(c+N-1)%N:r*N+(c+1)%N}draw()}});
-setInterval(()=>{const g=G();if(open||document.hidden||g.done)return;g.t++;$('time').textContent=clock(g.t);if(g.t%5===0)save()},1000);
-addEventListener('visibilitychange',()=>{if(document.hidden)save()});
-const flags=()=>{const w=$('frame').clientWidth,n=Math.ceil(w/34),s=w/n,C=['var(--btn)','#fff','var(--flag)'];
-  $('bunting').innerHTML=[...Array(n).keys()].map(i=>`<path d="M${i*s+2} 0h${s-4}l${-(s-4)/2} 15z" fill="${C[i%3]}"/>`).join('')+`<path d="M0 1.5H${w}" stroke="#2b0d17" stroke-width="3"/>`};
-const ro=new ResizeObserver(flags);ro.observe($('frame'));
-
-// ---- unpacking: the old home's link carries saved puzzles after the #. Everything in it is checked before use
-function unpack(){
-  const m=/^#save=([\w-]+)$/.exec(location.hash);if(!m)return null;history.replaceState(null,'',location.pathname+location.search);
-  try{const d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))),num=x=>Number.isInteger(x)&&x>=0&&x<1e7?x:0;
-    const o={level:LV.includes(d.l)?d.l:'easy',games:{},moved:{},today:{d:day(),n:d.d?.d===day()?num(d.d.n):0},total:num(d.T),best:{},by:{},opt:{},tour:d.w?1:0};
-    for(const l of LV){if(num(d.b?.[l]))o.best[l]=num(d.b[l]);if(num(d.y?.[l]))o.by[l]=num(d.y[l]);
-      const q=d.g?.[l],Z=l==='mini'?36:81;if(!q)continue;const N=Math.sqrt(Z),row=t=>typeof t==='string'&&t.length===Z&&/^\d+$/.test(t)&&[...t].every(c=>+c<=N)?[...t].map(Number):null;
-      const p=row(q[0]),v=row(q[1]),n=(String(q[2]).match(/../g)||[]).map(x=>parseInt(x,36)&GEO[Z].ALL),sol=p&&logic(p,3);
-      if(!sol||!v||n.length!==Z||p.some((x,i)=>x&&x!==v[i]))continue;
-      o.games[l]={p,sol,v,n,u:[],t:num(q[3]),h:num(q[4]),done:v.every((x,i)=>x===sol[i])};o.moved[l]=!!q[6]}
-    for(const k of['snd','bad','clean','time','hc'])if(typeof d.o?.[k]==='boolean')o.opt[k]=d.o[k];
-    for(const[k,a]of Object.entries({color:['tournament','ocean','garden','berry','sunset','stone'],mode:['auto','light','dark'],size:[0,1,2,3],font:['clean','round','book','clear','wide']}))if(a.includes(d.o?.[k]))o.opt[k]=d.o[k];
-    if(!Object.keys(o.games).length&&!o.total)return null;
-    return o}catch{return null}}
-// someone who has played here already keeps their puzzles; counts are added and the faster time wins
-function merge(o){for(const l of LV){if(o.games[l]&&o.moved[l]&&!o.games[l].done&&!S.games[l]?.u.length)S.games[l]=o.games[l];
-    if(o.best[l])S.best[l]=Math.min(S.best[l]||1e9,o.best[l]);if(o.by[l])S.by[l]=(S.by[l]||0)+o.by[l]}
-  S.total+=o.total;if(S.today.d!==day())S.today={d:day(),n:0};S.today.n+=o.today.n;S.unpacked=1;sel=-1;show('');draw();save();menu('Welcome home')}
-addEventListener('hashchange',()=>{if(location.hash.startsWith('#save='))location.reload()});
-const boot=()=>{let o=null;const box=unpack();try{o=JSON.parse(localStorage.getItem(KEY))}catch{}
-  const played=o&&o.games&&(o.total||Object.values(o.games).some(g=>g.u.length)),fresh1=box&&!played;
-  if(fresh1){o={...box,unpacked:1,ver:APP.version};if(!o.games[o.level])delete o.games[o.level]}
-  S=o&&o.games?o:{level:'easy',games:{},today:{d:day(),n:0},total:0,best:{},opt:{}};
-  S.opt={snd:false,bad:true,clean:true,time:true,...LOOK,...S.opt};if(S.opt.big)S.opt.size=2;delete S.opt.big;S.by??={};
-  if(!G())S.games[S.level]=fresh(S.level);
-  draw();save();if(!S.tour)tour(0);else if(fresh1)menu('Welcome home');else if(box&&!S.unpacked)ask('Bring your old puzzles?','Solved counts are added together and the faster best times are kept. Puzzles you’ve started here stay.','Bring them over',()=>merge(box));else if(G().done)winShow();else if(S.ver&&S.ver!==APP.version)news('done');else if(G().u.length)menu('Welcome back');
-  if(S.tour){S.ver=APP.version;save()}};
-boot();
-
-// ---- updates: a new version downloads quietly, then waits here until the player says yes
-let ready=null,reg=null,touched=false,wanted=false;
-function news(kind){ // 'ready': an update is waiting. 'done': just updated. 'all': opened from Help
-  const app=kind==='ready'?ready.app:APP,seen=kind==='ready'?APP.version:kind==='done'?S.ver:null,at=app.notes.findIndex(n=>n.version===seen);
-  const list=kind==='all'?app.notes:app.notes.slice(0,at<0?1:Math.max(1,at));
-  $('newsh').textContent=kind==='ready'?'An update is ready':'What’s new';
-  $('newsp').textContent=kind==='ready'?'Your puzzles, times and settings stay just as they are.':kind==='done'?`You now have version ${APP.version}.`:`You have version ${APP.version}.`;
-  $('newslist').replaceChildren(...list.flatMap(n=>{const h=document.createElement('h3'),u=document.createElement('ul');h.textContent=`Version ${n.version}, ${n.date}`;u.append(...n.items.map(t=>{const l=document.createElement('li');l.textContent=t;return l}));return[h,u]}));
-  $('newsgo').textContent=kind==='ready'?'Update now':'Back to the puzzle';$('newslater').textContent=kind==='ready'?'Later':'Check for updates';
-  $('newslater').hidden=kind==='done'||kind==='all'&&!reg;$('news').dataset.k=kind;show('news')}
-async function found(w){
-  const app=await new Promise(ok=>{const c=new MessageChannel();c.port1.onmessage=e=>ok(e.data);w.postMessage('about',[c.port2])});
-  if(app.version===APP.version&&!wanted){w.postMessage('update');return} // same version, repaired files
-  ready={w,app};$('newb').hidden=false;$('pause').classList.add('dot');$('pause').setAttribute('aria-label','Pause. An update is ready');
-  if(open==='menu'&&!touched||open==='news'||!open&&!touched)news('ready')} // never interrupts a puzzle being played: the dot on Pause waits
-$('newsgo').onclick=()=>{if($('news').dataset.k!=='ready')return show('');save();wanted=true;$('newsgo').textContent='Updating…';ready.w.postMessage('update')};
-$('newslater').onclick=async()=>{if($('news').dataset.k==='ready')return show('');
-  if(ready)return news('ready');$('newslater').textContent='Checking…';
-  try{await reg.update();if(!reg.installing&&!reg.waiting)$('newslater').textContent='You’re up to date'}catch{$('newslater').textContent='Couldn’t check. Are you online?'}};
-$('newb').onclick=()=>news('ready');$('newsb').onclick=()=>news(ready?'ready':'all');
-$('board').addEventListener('pointerdown',()=>touched=true);
-if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(wanted){wanted=false;location.reload()}});
-  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{reg=r;
-    if(r.waiting&&navigator.serviceWorker.controller)found(r.waiting);
-    r.addEventListener('updatefound',()=>{const w=r.installing;w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)found(w)})});
-    let last=Date.now();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>36e5){last=Date.now();r.update().catch(()=>{})}});
-  }).catch(()=>{})}
-navigator.storage?.persist?.().catch(()=>{});
-}</script>
 </body></html>

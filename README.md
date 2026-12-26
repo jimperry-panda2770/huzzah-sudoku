@@ -16,11 +16,17 @@ If `version.js` is not changed, players keep the old copy.
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The game |
-| `version.js` | Version number and what's-new notes |
+| `index.html` | The screens and their looks |
+| `game.js` | Playing, saving and backups |
+| `maker.js` | Makes the puzzles |
+| `kit.js`, `kit.css` | Parts shared with the other apps: help, feedback, updates, sharing, read aloud |
+| `version.js` | Version number, what's-new notes and web addresses |
 | `sw.js` | Offline play and updates |
 | `manifest.webmanifest`, `icon-*.png` | Home screen name and icon |
 | `fanfare.mp3` | The victory fanfare |
-| `font-*.woff2` | Fonts |
+| `qr.svg` | The code people scan to open the game |
+| `font-*.woff2`, `fonts-license.txt` | Fonts and their license |
 
-Fonts: Figtree, Bitter, Lexend, Nunito, Grenze Gotisch and Atkinson Hyperlegible, used under the SIL Open Font License.
+## Credits
+
+Made by Jim Perry and Claude, an AI made by Anthropic. With thanks to the makers of the Figtree, Bitter, Lexend, Nunito, Grenze Gotisch and Atkinson Hyperlegible fonts (SIL Open Font License), and eSpeak NG for the voices in the cheering crowd.
