@@ -1,7 +1,7 @@
 /* Looks for the shared parts in kit.js. The game's own colors are passed in here. */
-#sheet, #update, #ktoast { --p: var(--paper); --i: var(--ink); --s: color-mix(in srgb, var(--ink) 78%, var(--paper)); --r: var(--line); --e: color-mix(in srgb, var(--ink) 60%, var(--paper)); --go: var(--btn); --on: #fff; --k: var(--sel); --onk: var(--onsel); font: 400 1rem/1.4 var(--font, Figtree, system-ui, sans-serif); }
+#sheet, #update, #ktoast, dialog.working { --p: var(--paper); --i: var(--ink); --s: color-mix(in srgb, var(--ink) 78%, var(--paper)); --r: var(--line); --e: color-mix(in srgb, var(--ink) 60%, var(--paper)); --go: var(--btn); --on: #fff; --k: var(--sel); --onk: var(--onsel); font: 400 1rem/1.4 var(--font, Figtree, system-ui, sans-serif); }
 .hc #sheet, .hc #update { --e: var(--ink); --s: var(--ink); --r: var(--ink); }
-[data-z="2"] #sheet { font-size: 1.15rem; } [data-z="3"] #sheet { font-size: 1.3rem; }
+[data-z="2"] :is(#sheet, dialog.working) { font-size: 1.15rem; } [data-z="3"] :is(#sheet, dialog.working) { font-size: 1.3rem; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 #sheet { width: min(100%, 34rem); max-width: none; max-height: 92dvh; margin: auto auto 0; padding: 0; border: 0; border-radius: 20px 20px 0 0; background: var(--p); color: var(--i); overflow: hidden; user-select: text; text-align: left; }
 #sheet[open] { display: flex; flex-direction: column; } #sheet::backdrop { background: #000a; } @media (min-width: 36rem) { #sheet { margin: auto; border-radius: 20px; } }
