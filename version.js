@@ -2,8 +2,13 @@
 // Players see the newest notes when an update is ready, and the whole list under Help.
 self.APP = {
   id: 'huzzah-sudoku',
-  version: '1.1.0',
+  version: '1.2.0',
   notes: [
+    { version: '1.2.0', date: 'December 25, 2026', items: [
+      'Install setup: step-by-step help for putting the game on your Android phone, iPhone, iPad or computer. Find it under Pause or Help.',
+      'On phones that allow it, one tap installs the game.',
+      'Help now explains how updates work.'
+    ] },
     { version: '1.1.0', date: 'December 25, 2026', items: [
       'New Mini level: a quick 6 by 6 puzzle that uses only the numbers 1 to 6, with big, easy-to-tap squares.',
       'Mini keeps its own puzzle, best time and solved count, just like the other levels.'

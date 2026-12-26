@@ -151,6 +151,7 @@ details p{padding:0 20px 14px;font-weight:400}
 <div class="col">
 <button class="big" id="resume">Keep playing</button>
 <button class="alt" id="newb" hidden>An update is ready</button>
+<button class="alt" id="instm" hidden>Set up on your phone</button>
 <button class="alt" id="lookb">Colors and text</button>
 <details id="set"><summary>Settings</summary><button class="alt sw" data-opt="snd"><span>Sound</span><i></i></button><button class="alt sw" data-opt="bad"><span>Mark wrong numbers</span><i></i></button><button class="alt sw" data-opt="clean"><span>Tidy notes as I fill</span><i></i></button><button class="alt sw" data-opt="time"><span>Show the timer</span><i></i></button></details>
 <details><summary>This puzzle</summary><button class="alt" id="allnotes">Pencil in every possible note</button><button class="alt" id="restart">Start this puzzle over</button></details>
@@ -192,8 +193,8 @@ details p{padding:0 20px 14px;font-weight:400}
 <details name="h"><summary>Levels</summary><p>Mini is a quick 6 by 6 puzzle using 1 to 6. Easy starts with 38 numbers and Medium with about 30. Hard starts with about 25 and needs notes. Each level keeps its own puzzle, so you can switch and come back.</p></details>
 <details name="h"><summary>Sound, colors and text</summary><p>The music note turns all sound on or off. Under Pause, Colors and text has six color themes, light and dark, four number sizes, five fonts and high contrast. Settings can hide the timer. Wrong numbers get a wavy underline as well as a color.</p></details>
 <details name="h"><summary>Keyboard and saving</summary><p>Arrow keys move, 1 to 9 fill, Backspace erases, N is notes, Z is undo, P pauses. Your puzzles, times and settings save by themselves on this device only.</p></details>
-<details name="h"><summary>Put it on your phone</summary><p id="insttext">On Android, open this page in Chrome, tap the three dots, then “Add to Home screen” or “Install app”. On an iPhone, open it in Safari, tap Share, then “Add to Home Screen”. After that it opens like any other app, even without a signal.</p></details>
-<button class="alt" id="inst" hidden>Install on this device</button>
+<details name="h"><summary>Updates</summary><p>The game looks for updates when you open it online. When one is ready you’ll see what it brings, and it installs only when you tap Update now. If you’re in the middle of a puzzle, a dot on the Pause button waits instead. Your puzzles, times and settings stay put.</p></details>
+<button class="alt" id="insth">Set up on your phone</button>
 <button class="alt" id="newsb">What’s new</button>
 <button class="alt" id="helpback">Back to the puzzle</button>
 </div></section>
@@ -204,6 +205,20 @@ details p{padding:0 20px 14px;font-weight:400}
 <section class="sheet" id="news" role="dialog" aria-modal="true" aria-labelledby="newsh" hidden>
 <h2 id="newsh" style="font-size:40px"></h2><p id="newsp"></p><div id="newslist"></div>
 <div class="col"><button class="big" id="newsgo"></button><button class="alt" id="newslater"></button></div></section>
+<style>
+#setup{grid-auto-rows:max-content}#setup .big[hidden]{display:none}
+#setsteps{list-style:none;margin:0;padding:0;display:grid;gap:8px;width:min(360px,90cqw);text-align:left;counter-reset:s}
+#setsteps li{counter-increment:s;background:var(--paper);border-radius:12px;padding:10px 14px;display:grid;grid-template-columns:30px minmax(0,1fr) 34px;gap:12px;align-items:center;min-height:56px}
+#setsteps li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--btn);color:#fff;display:grid;place-items:center;font-weight:700}
+#setsteps svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#setsteps img{width:34px;height:34px;border-radius:8px;display:block}
+#setnote{font-weight:400;font-size:15px}#setup .p3{width:min(360px,90cqw)}
+</style>
+<section class="sheet" id="setup" role="dialog" aria-modal="true" aria-labelledby="seth" hidden>
+<h2 id="seth" style="font-size:36px">Set up on your phone</h2>
+<p id="setp"></p>
+<div class="pick p3" id="setdev" role="group" aria-label="Your device"><button data-v="android">Android</button><button data-v="ios">iPhone, iPad</button><button data-v="pc">Computer</button></div>
+<ol id="setsteps"></ol><p id="setnote"></p>
+<div class="col"><button class="big" id="setgo" hidden>Install now</button><button class="alt" id="setcopy">Copy the game’s link</button><button class="alt" id="setdone">Not now, just play</button></div></section>
 <section class="sheet" id="tour" role="dialog" aria-modal="true" aria-labelledby="tourh" hidden>
 <h2 id="tourh" style="font-size:38px"></h2>
 <div id="pic" aria-hidden="true"></div><p id="tourp"></p>
@@ -334,7 +349,7 @@ function beep(f,d=.12,at=0,type='triangle',vol=.14){if(!S.opt.snd)return;try{ac?
 const SFX={place(){beep(523);beep(784,.14,.06)},note(){beep(1100,.05,0,'sine',.1)},erase(){beep(300,.09);beep(220,.1,.06)},wrong(){beep(165,.2,0,'square',.05);beep(139,.25,.12,'square',.05)},line(){[523,659,784,1047].forEach((f,i)=>beep(f,.18,.05+i*.07))},num(at=0){[784,988,1175,1568,1175,1568].forEach((f,i)=>beep(f,.24,at+.05+i*.085,'sine',.17))},on(){[466,587,698].forEach((f,i)=>beep(f,.2,i*.09,'sawtooth',.06))}};
 function setSound(on){S.opt.snd=on;if(on)SFX.on();else{$('fan').pause();const b=$('snd');b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash')}draw();save()}
 function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,1900)}
-function show(id){hush();for(const s of['menu','ask','win','help','tour','look','news'])$(s).hidden=s!==id;open=id;$('app').inert=!!id;if(id){$(id).scrollTop=0;$(id).querySelector('.big').focus({preventScroll:true})}}
+function show(id){hush();for(const s of['menu','ask','win','help','tour','look','news','setup'])$(s).hidden=s!==id;open=id;$('app').inert=!!id;if(id){$(id).scrollTop=0;$(id).querySelector('.big:not([hidden]),.alt').focus({preventScroll:true})}}
 const mark=()=>{const g=G();g.u.push([g.v.slice(),g.n.slice()]);if(g.u.length>200)g.u.shift()};
 function place(i,d){const g=G();g.v[i]=d;g.n[i]=0;popAt=i;if(S.opt.clean)for(const q of Q().PEERS[i])g.n[q]&=~(1<<d-1)}
 function chime(i){const g=G(),right=k=>g.v[k]===g.sol[k];if(g.v.every((v,k)=>right(k)))return;
@@ -373,7 +388,7 @@ function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)ret
   for(let i=0;i<46;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${Math.random()*100}%;background:${C[i%5]};animation-duration:${2.4+Math.random()*2.6}s;animation-delay:${Math.random()*1.6}s`;$('win').append(e);setTimeout(()=>e.remove(),7000)}}
 function menu(title){$('menuh').textContent=typeof title==='string'?title:'Paused';$('solvedline').textContent=`${count()} solved today, ${S.total} in all.`;
   $('best').innerHTML=LV.map(l=>`<span><b>${S.best[l]?clock(S.best[l]):'–'}</b>${cap(l)}<br>best<br>${S.by[l]||0} solved</span>`).join('');
-  opts();if(open!=='menu')show('menu')}
+  $('instm').hidden=installed()||!!S.installed;opts();if(open!=='menu')show('menu')}
 function opts(){for(const b of document.querySelectorAll('[data-opt]')){const on=S.opt[b.dataset.opt];b.lastChild.textContent=on?'On':'Off';b.setAttribute('aria-pressed',!!on)}}
 // ---- walkthrough: title, words, and picture frames [cells, picked square, pressed key]; a string of notes shows small
 const TOUR=[
@@ -394,7 +409,7 @@ function tour(n){const last=n===TOUR.length-1;at=n;if(open!=='tour')show('tour')
   $('tb').textContent=last?'Keep it quiet':'Back';$('tn').textContent=last?'Sound on':'Next';$('tb').disabled=!n;$('tb').style.opacity=n?1:.4;$('ts').textContent=last?'Go back':'Skip';
   const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;fr=calm&&TOUR[n][2]?TOUR[n][2].length-1:0;frame();
   if(!calm&&TOUR[n][2])tourT=setInterval(()=>{fr++;frame()},1300)}
-function endTour(){clearInterval(tourT);S.tour=1;S.ver=APP.version;save();show('')}
+function endTour(){clearInterval(tourT);S.tour=1;S.ver=APP.version;save();show('');if(!S.setup&&!installed()&&!S.installed)setup()}
 // read aloud in the device's own voice, where it has one
 const own=window.speechSynthesis;$('aloud').hidden=!own;
 function hush(){try{own?.cancel()}catch{}}
@@ -404,6 +419,36 @@ function ask(h,p,y,fn){$('askh').textContent=h;$('askp').textContent=p;$('yes').
 $('board').onpointerdown=e=>{const c=e.target.closest('.c');if(!c||open)return;sel=+c.dataset.i;draw()};
 $('board').onclick=e=>{const c=e.target.closest('.c');if(c&&!open&&sel!==+c.dataset.i){sel=+c.dataset.i;draw()}};
 $('pad').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.id==='erase'?erase():enter(+b.dataset.n)};
+// ---- install setup: one tap where the browser offers it, otherwise steps for the device in hand
+const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||/Mac/.test(UA)&&navigator.maxTouchPoints>1,DROID=/Android/.test(UA);
+// links opened inside Facebook, Instagram and the like can't install anything
+const INAPP=/FBAN|FBAV|Instagram|Snapchat|TikTok|musical_ly|LinkedInApp|; wv\)/.test(UA);
+const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let offer=null,dev=IOS?'ios':DROID?'android':'pc';
+const ICO={dots:'<svg viewBox="0 0 24 24"><path d="M12 5v.1M12 12v.1M12 19v.1" stroke-width="4"/></svg>',share:'<svg viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>',plus:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>',down:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 7v7M9 11l3 3 3-3M8 21h8"/></svg>',app:'<img src="icon-192.png" alt="">',bars:'<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',web:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>'};
+const OPEN=['app','Open Huzzah Sudoku from its new icon. It’s with your other apps.'];
+function steps(){
+  if(dev==='ios')return[...(INAPP?[['web','Copy the link below, then open it in Safari.']]:[]),['share','Tap Share. If you don’t see it, tap the three dots first.'],['plus','Scroll down and tap Add to Home Screen, then Add.'],['app','Open Huzzah Sudoku from its new icon on your Home Screen.']];
+  if(dev==='pc')return[['down','In Chrome or Edge, click the install icon at the right end of the address bar.'],['app','Click Install. The game opens in its own window.']];
+  if(INAPP)return[['web','Copy the link below, then open it in Chrome.'],['dots','Tap the three dots at the top.'],['plus','Tap Add to Home screen, then Install.'],OPEN];
+  if(/SamsungBrowser/.test(UA))return[['bars','Tap the three lines at the bottom.'],['plus','Tap Add page to, then Home screen.'],OPEN];
+  return[['dots','Tap the three dots at the top of Chrome.'],['plus','Tap Add to Home screen, then Install.'],OPEN]}
+function setup(){
+  S.setup=1;save();const one=offer&&(dev==='ios'?IOS:dev==='android'?DROID:!IOS&&!DROID),on=installed();
+  $('setp').textContent=on?'You’re all set. This is the installed game, and it works without a signal.':S.installed?'Huzzah Sudoku is installed on this device. Look for its icon with your other apps. To bring it to the front, hold the icon and drag it to your home screen.':one?'Get an icon like any other app, a full screen and puzzles without a signal. It takes one tap.':'Get an icon like any other app, a full screen and puzzles without a signal. Here’s how:';
+  const quiet=on||S.installed;$('setdev').hidden=quiet;$('setsteps').hidden=quiet||one;$('setgo').hidden=quiet||!one;$('setcopy').hidden=on;
+  for(const b of $('setdev').children)b.setAttribute('aria-pressed',b.dataset.v===dev);
+  $('setsteps').innerHTML=steps().map(([i,t])=>`<li><span>${t}</span>${ICO[i]}</li>`).join('');
+  $('setnote').textContent=quiet?'':dev==='ios'?'Install before you get far: the iPhone and iPad app starts fresh and can’t see puzzles you began in the browser.':'It’s free, with no account and no app store.'+(INAPP?'':' Puzzles you’ve started here come along.');
+  $('setcopy').textContent='Copy the game’s link';$('setdone').textContent=quiet?'Back to the puzzle':'Not now, just play';$('instm').hidden=quiet;
+  if(open!=='setup')show('setup')}
+$('setdev').onclick=e=>{const v=e.target.dataset.v;if(v){dev=v;setup()}};
+$('setgo').onclick=async()=>{if(!offer)return;const o=offer;offer=null;o.prompt();await o.userChoice.catch(()=>{});if(open==='setup')setup()};
+$('setcopy').onclick=async()=>{const u=location.href.split('#')[0].replace(/index\.html$/,'');try{await navigator.clipboard.writeText(u);$('setcopy').textContent='Copied'}catch{$('setcopy').textContent=u}};
+$('setdone').onclick=()=>{show('');if(!installed()&&!S.installed)toast('Set it up any time from Help')};
+$('instm').onclick=$('insth').onclick=setup;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();offer=e;if(S.installed){S.installed=0;save()}if(open==='setup')setup()});
+addEventListener('appinstalled',()=>{S.installed=1;offer=null;save();setup()});
 $('notes').onclick=()=>{noteMode=!noteMode;draw()};
 $('undo').onclick=undo;$('hint').onclick=hint;
 $('new').onclick=()=>{const g=G();g.u.length&&!g.done?ask('New puzzle?',`This ${S.level} puzzle will be gone for good.`,'Deal a new one',()=>start(S.level)):start(S.level)};
@@ -470,10 +515,5 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
     let last=Date.now();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>36e5){last=Date.now();r.update().catch(()=>{})}});
   }).catch(()=>{})}
 navigator.storage?.persist?.().catch(()=>{});
-// install button, on browsers that offer one
-let offer=null;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();offer=e;$('inst').hidden=false});
-addEventListener('appinstalled',()=>{$('inst').hidden=true;toast('Installed. Look for it on your home screen')});
-$('inst').onclick=async()=>{if(!offer)return;offer.prompt();await offer.userChoice;offer=null;$('inst').hidden=true};
 }</script>
 </body></html>
