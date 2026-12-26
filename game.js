@@ -1,13 +1,15 @@
 'use strict';
 {
 const $=i=>document.getElementById(i),KEY='huzzah-sudoku-1',LV=['mini','easy','medium','hard'],cap=s=>s[0].toUpperCase()+s.slice(1);
-const fresh=l=>{const {p,sol}=make(l);return{p,sol,v:p.slice(),n:p.map(()=>0),u:[],t:0,h:0,done:false}};
+const deal=({p,sol})=>{return{p,sol,v:p.slice(),n:p.map(()=>0),u:[],t:0,h:0,done:false}},fresh=l=>deal(make(l));
 const COLORS=['tournament','ocean','garden','berry','sunset','stone','fantastic'];
 const LOOK={color:'tournament',mode:'auto',size:1,font:'clean',hc:false};
 let flagsFor='',S,sel=-1,noteMode=false,open='',yes=null,popAt=-1,toastT;
 const day=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const playing=()=>!open&&!sheet.open;
+// a room's puzzle has its own place, so it never replaces your own
+const LVL=()=>S.level==='room'?G().l:S.level;
 const G=()=>S.games[S.level],Q=()=>GEO[G().p.length];
 const clock=t=>{const h=Math.floor(t/3600),m=Math.floor(t/60)%60,s=String(t%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+s:m+':'+s};
 const count=()=>S.today.d===day()?S.today.n:0;
@@ -39,7 +41,7 @@ function draw(){
   for(const b of $('levels').children)b.setAttribute('aria-pressed',b.dataset.l===S.level);
   $('today').textContent='Solved today: '+count();$('time').textContent=clock(g.t);
   $('snd').classList.toggle('off',!S.opt.snd);$('snd').setAttribute('aria-label',S.opt.snd?'Sound is on':'Sound is off');
-  $('time').hidden=!S.opt.time;
+  $('time').hidden=!S.opt.time||S.level==='room'&&self.ROOM?.style==='together'; // no clock when playing together
   dress();
 }
 function dress(){const R=document.documentElement,o=S.opt;R.dataset.c=o.color;R.dataset.z=o.size;R.dataset.f=o.font;R.style.colorScheme=o.mode==='auto'?'':o.mode;R.classList.toggle('hc',o.hc);document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.body).backgroundColor;
@@ -81,11 +83,11 @@ function start(l){S.level=l;S.games[l]=fresh(l);sel=-1;noteMode=false;show('');d
 function sound(){const a=$('fan');a.currentTime=0;a.play().catch(()=>{})}
 function win(){
   const g=G();if(g.done)return;g.done=true;sel=-1;
-  if(S.today.d!==day())S.today={d:day(),n:0};S.today.n++;S.total++;S.by[S.level]=(S.by[S.level]||0)+1;
-  const best=S.best[S.level],rec=!g.h&&(!best||g.t<best);if(rec)S.best[S.level]=g.t;
+  if(S.today.d!==day())S.today={d:day(),n:0};S.today.n++;S.total++;const l=LVL();S.by[l]=(S.by[l]||0)+1;
+  const best=S.best[l],rec=!g.h&&(!best||g.t<best);if(rec)S.best[l]=g.t;self.ROOM?.poke();
   if(S.opt.snd)sound();draw();save();winShow(rec&&best);confetti()}
-function winShow(rec){const g=G();
-  $('winp').textContent=`${cap(S.level)} puzzle solved in ${clock(g.t)}${g.h?` with ${g.h} hint${g.h>1?'s':''}`:''}. ${rec?'That’s your best time yet! ':''}${count()?`${count()} solved today.`:''}`;show('win')}
+function winShow(rec){const g=G(),r=S.level==='room'&&self.ROOM?.on;$('again').textContent=r?'See the room':'Next puzzle';
+  $('winp').textContent=`${cap(LVL())} puzzle solved${r&&ROOM.style==='together'?'':' in '+clock(g.t)}${g.h?` with ${g.h} hint${g.h>1?'s':''}`:''}. ${rec?'That’s your best time yet! ':''}${count()?`${count()} solved today.`:''}`;show('win')}
 function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   const C=['var(--btn)','#fff','var(--flag)','#ff7a1a','#ffe08a'];
   for(let i=0;i<46;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${Math.random()*100}%;background:${C[i%5]};animation-duration:${2.4+Math.random()*2.6}s;animation-delay:${Math.random()*1.6}s`;$('win').append(e);setTimeout(()=>e.remove(),7000)}}
@@ -99,7 +101,7 @@ const TOUR=[
 ['Tap, then tap','Tap an empty square, then tap the number that goes there. A wrong number gets a red wavy line.',[[[5,3,8,'',7,2,1,9,4]],[[5,3,8,'',7,2,1,9,4],3],[[5,3,8,6,7,2,1,9,4],3,6]],[4,6]],
 ['Pencil in notes','Not sure yet? Turn Notes on and tap the numbers that might fit. Turn it off to place your answer.',[[[5,'',8,'',7,2,1,9,''],3,'Notes on'],[[5,'',8,'n4',7,2,1,9,''],3,4],[[5,'',8,'n46',7,2,1,9,''],3,6]],['Notes on',4,6]],
 ['Help is close by','Undo takes back a move and Hint fills a square. The question mark opens Help, and Pause has colors, fonts and number sizes.',[[[5,3,8,'',7,2,1,9,4]],[[5,3,8,6,7,2,1,9,4],3,'Hint'],[[5,3,8,'',7,2,1,9,4],3,'Undo']],['Undo','Hint']],
-['Play all you like','Mini is a quick puzzle with just 1 to 6. Easy, Medium and Hard use 1 to 9. Each keeps its own puzzle, and New deals another.',[[[1,'',3,4,'',6,'',3,''],-1,'Mini'],[['',3,8,'',7,'',1,9,''],-1,'Easy'],[['',3,'','',7,'',1,'',''],-1,'Medium'],[['','','','',7,'','','',4],-1,'Hard']],['Mini','Easy','Medium','Hard']],
+['Play all you like','Mini is a quick puzzle with just 1 to 6. Each level keeps its own puzzle, and New deals another. To play with friends, tap Pause. It’s up to you.',[[[1,'',3,4,'',6,'',3,''],-1,'Mini'],[['',3,8,'',7,'',1,9,''],-1,'Easy'],[['',3,'','',7,'',1,'',''],-1,'Medium'],[['','','','',7,'','','',4],-1,'Hard']],['Mini','Easy','Medium','Hard']],
 ['Sound on?','Finish a puzzle to hear trumpets and a cheering crowd. The music note up top turns sound on or off any time.',null,[]]];
 let at=0,fr=0,tourT;
 const small=n=>'<span class="n">'+[1,2,3,4,5,6,7,8,9].map(d=>`<span>${n.includes(d)?d:''}</span>`).join('')+'</span>';
@@ -153,7 +155,8 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();offer=e;if(S.insta
 addEventListener('appinstalled',()=>{S.installed=1;offer=null;save();setup()});
 $('notes').onclick=()=>{noteMode=!noteMode;draw()};
 $('undo').onclick=undo;$('hint').onclick=hint;
-$('new').onclick=()=>{const g=G();g.u.length&&!g.done?ask('New puzzle?',`This ${S.level} puzzle will be gone for good.`,'Deal a new one',()=>start(S.level)):start(S.level)};
+const nextOne=()=>{if(S.level==='room'&&self.ROOM?.on)return ACTIONS.room();start(LVL())};
+$('new').onclick=()=>{const g=G();if(S.level==='room'&&self.ROOM?.on)return ACTIONS.room();g.u.length&&!g.done?ask('New puzzle?',`This ${LVL()} puzzle will be gone for good.`,'Deal a new one',nextOne):nextOne()};
 $('levels').onclick=e=>{const l=e.target.dataset.l;if(!l||l===S.level)return;sel=-1;if(!S.games[l]||S.games[l].done)start(l);else{S.level=l;draw();save()}};
 $('snd').onclick=()=>{setSound(!S.opt.snd);toast(S.opt.snd?'Sound on':'Sound off')};
 $('helpb').onclick=$('menuhelp').onclick=ACTIONS.help=()=>help(TOPICS,'<button class="btn main" type="button" data-do="tour">Show me the walkthrough</button>');
@@ -171,8 +174,8 @@ $('lookreset').onclick=()=>{Object.assign(S.opt,LOOK);dress();save()};
 $('allnotes').onclick=()=>{const g=G();mark();g.v.forEach((v,i)=>{if(v)return;let m=Q().ALL;for(const q of Q().PEERS[i])if(g.v[q])m&=~(1<<g.v[q]-1);g.n[i]=m});show('');draw();save();toast('Notes filled in. Undo takes them back')};
 $('restart').onclick=()=>ask('Start over?','All your numbers and notes on this puzzle will be cleared.','Start over',()=>{const g=G();Object.assign(g,{v:g.p.slice(),n:g.p.map(()=>0),u:[],t:0,h:0});sel=-1;show('');draw();save()});
 $('yes').onclick=()=>yes();$('no').onclick=()=>show('');
-$('again').onclick=()=>{$('fan').pause();start(S.level)};$('replay').onclick=sound;
-$('brag').onclick=()=>{const g=G();shareText(`Huzzah! I solved ${S.level==='easy'?'an':'a'} ${S.level} Sudoku in ${clock(g.t)}${g.h?` with ${g.h} hint${g.h>1?'s':''}`:''}.`)};
+$('again').onclick=()=>{$('fan').pause();if(S.level==='room'&&self.ROOM?.on)show('');nextOne()};$('replay').onclick=sound;
+$('brag').onclick=()=>{const g=G();shareText(`Huzzah! I solved ${LVL()==='easy'?'an':'a'} ${LVL()} Sudoku in ${clock(g.t)}${g.h?` with ${g.h} hint${g.h>1?'s':''}`:''}.`)};
 addEventListener('keydown',e=>{if(sheet.open)return;if(e.key==='Escape'&&open&&open!=='win'){open==='tour'?endTour():show('');return}if(open||e.ctrlKey&&e.key!=='z'||e.metaKey&&e.key!=='z')return;
   if(/^[1-9]$/.test(e.key))enter(+e.key);else if(e.key==='Backspace'||e.key==='Delete'||e.key==='0')erase();
   else if(e.key==='n')$('notes').click();else if(e.key==='z')undo();else if(e.key==='p'){e.preventDefault();menu()}
@@ -209,7 +212,7 @@ const boot=()=>{let o=null;const box=unpack();try{o=JSON.parse(localStorage.getI
   if(fresh1){o={...box,unpacked:1,ver:APP.version};if(!o.games[o.level])delete o.games[o.level]}
   S=o&&o.games?o:{level:'easy',games:{},today:{d:day(),n:0},total:0,best:{},opt:{}};
   S.opt={snd:false,say:false,bad:true,clean:true,time:true,...LOOK,...S.opt};if(S.opt.big)S.opt.size=2;delete S.opt.big;S.by??={};
-  if(!G())S.games[S.level]=fresh(S.level);
+  if(S.level==='room'&&!(S.games.room&&LV.includes(S.games.room.l)))S.level='easy';if(!G())S.games[S.level]=fresh(S.level);
   draw();save();if(!S.tour)tour(0);else if(fresh1)menu('Welcome home');else if(box&&!S.unpacked)ask('Bring your old puzzles?','Solved counts are added together and the faster best times are kept. Puzzles you’ve started here stay.','Bring them over',()=>merge(box));else if(G().done)winShow();else if(G().u.length)menu('Welcome back');
   lastVer=S.ver;if(S.tour){S.ver=APP.version;save()}};
 let lastVer;boot();
@@ -231,15 +234,22 @@ const TOPICS=[
 ['Filling squares and using notes',['Tap a square, then a number. Tap the same number again, or the eraser, to take it out. Undo steps back as far as you like.','The small ×3 beside a number means three are left to place. A check mark means they’re all in.','Turn Notes on to pencil small numbers into a square, and off to place your answer. The pause screen can pencil in every possible note for you.']],
 ['When you’re stuck',['Look for a row, column or box that is nearly full. Or tap a number already on the board to light up every match, then find a box where only one spot is left for it.','In Hard, look for two squares in a box with the same two notes. Those numbers belong there and nowhere else in that box.','Hint fills one square. Puzzles with hints don’t count for best times.']],
 ['Levels',['Mini is a quick 6 by 6 puzzle. Easy starts with 38 numbers and Medium with about 30. Hard starts with about 25 and needs notes.','Each level keeps its own puzzle, so you can switch and come back.']],
+['Playing with friends',['It’s optional, and it’s under Pause. One person starts a room and shares its code, like DUCK42. Everyone gets the same puzzle on their own device.','Pick any level you like. People on the same level have the same puzzle, and you can change your level any time by tapping the code at the top.','<b>Together</b> has no clock, places or progress. The room only shows who has finished.','<b>Friendly race</b> shows how far along everyone is and who finishes first. Check “Keep my progress private” and nobody sees yours.','When the host deals another puzzle, start it when you’re ready. Leave any time: nobody gets a message, and you can finish your puzzle.']],
 ['Colors, text and keyboard',['Under Pause, Colors and text has seven themes, light and dark, four number sizes, five fonts and high contrast. Wrong numbers get a wavy underline as well as a color.','With a keyboard: arrow keys move, 1 to 9 fill, Backspace erases, N is notes, Z is undo and P pauses.']],
 ['Sound and reading aloud',['The music note turns all sound on or off.','The speaker button on a screen reads it aloud in your phone’s own voice. Tap it again to stop.','In Settings, Say squares and numbers speaks each square you tap and each number you place. To change the voice or speed, use your phone’s text-to-speech settings.']],
-['Saving, backups and privacy',['Your puzzles, times and settings save by themselves on this device. There are no accounts, ads or tracking.','Clearing your browser’s data erases them. Save a backup in Settings under Pause, and bring it back there on any phone.','If you send feedback, it includes your stars, your comment and the game’s version, but not your name or email.']],
+['Saving, backups and privacy',['Your puzzles, times and settings save by themselves on this device. There are no accounts, ads or tracking.','Playing with friends is optional. If you use a room, your name, level and progress go to the app’s private storage so the room can work, and your friends see them. If you keep your progress private, it isn’t sent at all. Rooms clear after about a day, and nothing about who won is kept.','Clearing your browser’s data erases them. Save a backup in Settings under Pause, and bring it back there on any phone.','If you send feedback, it includes your stars, your comment and the game’s version, but not your name or email.']],
 ['Installing and updates',['Open Pause, then Set up on your phone, to put the game on your Home Screen. It then works without a signal.','When there’s an update, a message says which version you have, which one is ready and the main change. In the middle of a puzzle, a dot on the Pause button waits instead.','It installs only when you tap Update now, and your puzzles stay put.']]];
 APP.invite='Try Huzzah Sudoku. Unlimited puzzles, and trumpets when you finish.';
-APP.thanks='With thanks to the makers of the Figtree, Bitter, Lexend, Nunito, Grenze Gotisch and Atkinson Hyperlegible fonts, and eSpeak NG for the voices in the cheering crowd.';
+APP.thanks='With thanks to the makers of the Figtree, Bitter, Lexend, Nunito, Grenze Gotisch and Atkinson Hyperlegible fonts, eSpeak NG for the voices in the cheering crowd, and Kazuhiko Arase for the code that draws room QR codes.';
 let touched=false;$('board').addEventListener('pointerdown',()=>touched=true);
 APP.busy=()=>touched||!!open; // never interrupts a puzzle or a walkthrough: the dot on Pause waits
 APP.waiting=()=>{$('newb').hidden=false;$('pause').classList.add('dot');$('pause').setAttribute('aria-label','Pause. An update is ready')};
+// what the optional rooms need to know about this game
+self.RG={game:'sudoku',noun:'puzzle',word:'level',easy:'easy',ask:'Pick your level',safe:'Your own puzzles stay just as you left them.',levels:{mini:['Mini','6 by 6'],easy:['Easy','A gentle 9 by 9'],medium:['Medium','A bit more thinking'],hard:['Hard','Needs notes']},
+  free:()=>!!S.tour&&playing(),active:()=>S.level==='room',changed:draw,
+  start(seed,l){S.games.room={...deal(makeFrom(l,seed)),l};S.level='room';sel=-1;noteMode=false;show('');draw();save()},
+  back(){if(S.games.room){S.level='room';sel=-1;show('');draw();save()}},
+  progress(){const g=S.games.room;if(!g)return{pct:0,done:false};const all=g.p.filter(v=>!v).length,ok=g.v.filter((v,i)=>!g.p[i]&&v===g.sol[i]).length;return{pct:g.done?100:Math.floor(ok/all*100),done:g.done}}};
 startUpdates(lastVer);
 navigator.storage?.persist?.().catch(()=>{});
 }

@@ -2,7 +2,7 @@
 
 A free Sudoku game for phones, tablets and computers. Unlimited puzzles in easy, medium and hard, pencil notes, hints, color themes, large numbers and a trumpet fanfare when you finish.
 
-It installs to the home screen and works offline. There are no accounts, no ads and no tracking. Puzzles, times and settings are saved only on the player's own device.
+It installs to the home screen and works offline. There are no accounts, no ads and no tracking. Puzzles, times and settings are saved only on the player's own device. Rooms are optional: they share a name, level and progress through a private script, and clear after about a day.
 
 ## Publishing an update
 
@@ -20,6 +20,8 @@ If `version.js` is not changed, players keep the old copy.
 | `game.js` | Playing, saving and backups |
 | `maker.js` | Makes the puzzles |
 | `kit.js`, `kit.css` | Parts shared with the other apps: help, feedback, updates, sharing, read aloud |
+| `rooms.js`, `rooms.css` | Optional rooms for playing with friends, shared with Stardust 2048 |
+| `qrcode.js` | QR Code Generator by Kazuhiko Arase, MIT license |
 | `version.js` | Version number, what's-new notes and web addresses |
 | `sw.js` | Offline play and updates |
 | `manifest.webmanifest`, `icon-*.png` | Home screen name and icon |

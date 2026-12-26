@@ -3,13 +3,21 @@
 self.APP = {
   id: 'huzzah-sudoku',
   name: 'Huzzah Sudoku',
-  version: '1.4.0',
+  version: '1.5.0',
   url: 'https://jimperry-panda2770.github.io/huzzah-sudoku/',
   // The address of the App Feedback script. It can only add feedback, never show it.
   inbox: 'https://script.google.com/macros/s/AKfycbxWFeZYZ_jLXmRfDBljal0DpfrA0Yle0DkfC4VlBH9cVe7kCep90bylw1IdiAhgvQhCvg/exec',
+  // The address of the script that runs the optional rooms.
+  rooms: 'https://script.google.com/macros/s/AKfycbxooPNQAr-S6WaeXrYqQezRkjRx44gpg6K7YKqqFYE4wNmQlAvtsazmpmdoW8B1iGic/exec',
   // The page that lists all the apps. Credits links to it.
   more: 'https://jimperry-panda2770.github.io/app-list/',
   notes: [
+    { version: '1.5.0', date: 'December 26, 2026', main: 'Play with friends, if you like, with a room code.', items: [
+      'Play with friends: share a short code and everyone gets the same puzzle on their own device. It’s optional, and it’s under Pause.',
+      'Everyone picks their own level, so a beginner on Mini can play alongside an expert on Hard.',
+      'Together shows only who has finished. Friendly race also shows how far along everyone is, and anyone can keep theirs private.',
+      'Your own puzzles stay just as you left them.'
+    ] },
     { version: '1.4.0', date: 'December 26, 2026', main: 'A Fantastic theme, sharing, backups and star ratings.', items: [
       'Fantastic, a new color theme with rainbow bunting.',
       'Send feedback or a star rating from the speech bubble at the top. No name or email needed.',

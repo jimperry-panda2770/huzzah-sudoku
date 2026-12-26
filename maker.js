@@ -8,7 +8,8 @@ const geo=(N,W,H)=>{const UNITS=[],PEERS=[],all=[...Array(N).keys()];
   return{N,W,H,ALL:(1<<N)-1,DIG:all.map(i=>i+1),UNITS,PEERS,BOXES:UNITS.filter((_,k)=>k%3===2),LINES:UNITS.filter((_,k)=>k%3!==2)}};
 const GEO={81:geo(9,3,3),36:geo(6,3,2)};
 const bits=m=>{let n=0;while(m){m&=m-1;n++}return n};
-const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let rand=Math.random; // a room swaps in its own dice, so everyone at a level gets the same puzzle
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 // tier 1: last spot in a box. tier 2: any single. tier 3: locked numbers and pairs too.
 function logic(p,tier){
   const {N,ALL,UNITS,PEERS,BOXES,LINES}=GEO[p.length],Z=N*N,g=p.slice(),m=Array(Z).fill(ALL);let left=Z;
@@ -55,3 +56,6 @@ function make(level){
     if(level!=='hard'?n<=keep+2:!logic(p,2))break;
   }
   return last}
+
+function makeFrom(level,seed){let s=seed|0;rand=()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  try{return make(level)}finally{rand=Math.random}}
