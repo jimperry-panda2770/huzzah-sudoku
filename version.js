@@ -3,7 +3,7 @@
 self.APP = {
   id: 'huzzah-sudoku',
   name: 'Huzzah Sudoku',
-  version: '1.5.0',
+  version: '1.5.1',
   url: 'https://jimperry-panda2770.github.io/huzzah-sudoku/',
   // The address of the App Feedback script. It can only add feedback, never show it.
   inbox: 'https://script.google.com/macros/s/AKfycbxWFeZYZ_jLXmRfDBljal0DpfrA0Yle0DkfC4VlBH9cVe7kCep90bylw1IdiAhgvQhCvg/exec',
@@ -12,6 +12,9 @@ self.APP = {
   // The page that lists all the apps. Credits links to it.
   more: 'https://jimperry-panda2770.github.io/app-list/',
   notes: [
+    { version: '1.5.1', date: 'December 26, 2026', main: 'A clearer read aloud button.', items: [
+      'The read aloud button is now a letter A with sound waves, so it doesn\u2019t look like a volume switch.'
+    ] },
     { version: '1.5.0', date: 'December 26, 2026', main: 'Play with friends, if you like, with a room code.', items: [
       'Play with friends: share a short code and everyone gets the same puzzle on their own device. It’s optional, and it’s under Pause.',
       'Everyone picks their own level, so a beginner on Mini can play alongside an expert on Hard.',
