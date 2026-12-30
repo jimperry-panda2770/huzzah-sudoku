@@ -175,7 +175,7 @@ $('allnotes').onclick=()=>{const g=G();mark();g.v.forEach((v,i)=>{if(v)return;le
 $('restart').onclick=()=>ask('Start over?','All your numbers and notes on this puzzle will be cleared.','Start over',()=>{const g=G();Object.assign(g,{v:g.p.slice(),n:g.p.map(()=>0),u:[],t:0,h:0});sel=-1;show('');draw();save()});
 $('yes').onclick=()=>yes();$('no').onclick=()=>show('');
 $('again').onclick=()=>{$('fan').pause();if(S.level==='room'&&self.ROOM?.on)show('');nextOne()};$('replay').onclick=sound;
-$('brag').onclick=()=>{const g=G();shareText(`Huzzah! I solved ${LVL()==='easy'?'an':'a'} ${LVL()} Sudoku in ${clock(g.t)}${g.h?` with ${g.h} hint${g.h>1?'s':''}`:''}.`)};
+$('brag').onclick=()=>{const g=G();shareText(`Huzzah! I solved ${LVL()==='easy'?'an':'a'} ${LVL()} Sudoku in ${clock(g.t)}${g.h?` with ${g.h} hint${g.h>1?'s':''}`:''}.`,APP.url)};
 addEventListener('keydown',e=>{if(sheet.open)return;if(e.key==='Escape'&&open&&open!=='win'){open==='tour'?endTour():show('');return}if(open||e.ctrlKey&&e.key!=='z'||e.metaKey&&e.key!=='z')return;
   if(/^[1-9]$/.test(e.key))enter(+e.key);else if(e.key==='Backspace'||e.key==='Delete'||e.key==='0')erase();
   else if(e.key==='n')$('notes').click();else if(e.key==='z')undo();else if(e.key==='p'){e.preventDefault();menu()}

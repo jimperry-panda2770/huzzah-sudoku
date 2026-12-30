@@ -3,7 +3,7 @@
 self.APP = {
   id: 'huzzah-sudoku',
   name: 'Huzzah Sudoku',
-  version: '1.8.1',
+  version: '1.8.2',
   url: 'https://jimperry-panda2770.github.io/huzzah-sudoku/',
   // The address of the App Feedback script. It adds feedback and votes, and gives back only the ideas chosen for the voting list.
   inbox: 'https://script.google.com/macros/s/AKfycbxWFeZYZ_jLXmRfDBljal0DpfrA0Yle0DkfC4VlBH9cVe7kCep90bylw1IdiAhgvQhCvg/exec',
@@ -12,6 +12,9 @@ self.APP = {
   // The page that lists all the apps. The menu and About this app link to it.
   more: 'https://jimperry-panda2770.github.io/app-list/',
   notes: [
+    { version: '1.8.2', date: 'December 30, 2026', main: 'Sharing the game sends its link again.', items: [
+      'Send the link and Share my result include the link to the game again. Before, only the words were sent.'
+    ] },
     { version: '1.8.1', date: 'December 30, 2026', main: 'Vote on ideas now matches our other apps.', items: [
       'Vote on ideas uses the same screen as our other apps. Votes you already sent are kept.'
     ] },
