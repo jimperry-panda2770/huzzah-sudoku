@@ -4,13 +4,11 @@ A free Sudoku game for phones, tablets and computers. Unlimited puzzles in easy,
 
 It installs to the home screen and works offline. There are no accounts, no ads and no tracking. Puzzles, times and settings are saved only on the player's own device. Rooms are optional: they share a name, level and progress through a private script, and clear after about a day.
 
-## Publishing an update
+## Changing the game
 
-1. Open `version.js`. Raise the version number (for example `1.0.0` to `1.1.0`) and add a note at the top of the list saying what changed.
-2. Choose **Add file > Upload files**, add every changed file **together with `version.js`**, and commit once.
-3. Players see "An update is ready" with your notes the next time they open the game online. It installs when they tap **Update now**.
+`main` is what people play, so nothing goes there directly. Each change gets its own branch and pull request, and merging publishes it. When a file people download changes, raise the version in `version.js` and `CHANGELOG.md`, or players won't get it. Players see what's new and install it when they tap **Update now**.
 
-If `version.js` is not changed, players keep the old copy.
+`npm ci`, then `npm run checks` for the quick checks, or `npm test` for everything. [docs/testing.md](docs/testing.md) explains them, and [docs/how-it-works.md](docs/how-it-works.md) says what is saved and what is sent.
 
 ## Files
 
@@ -26,6 +24,7 @@ If `version.js` is not changed, players keep the old copy.
 | `version.js` | Version number, what's-new notes and web addresses |
 | `saves.js` | Warns when saving fails, and keeps a copy of a damaged save. The same in every app that has it |
 | `sw.js` | Offline play and updates |
+| `CLAUDE.md`, `.claude/`, `.github/`, `docs/`, `scripts/`, `tests/` | Rules, checks, tests and guides. Never downloaded by players |
 | `manifest.webmanifest`, `icon-*.png` | Home screen name and icon |
 | `fanfare.mp3` | The victory fanfare |
 | `qr.svg` | The code people scan to open the game |

@@ -1,0 +1,96 @@
+# Changelog
+
+What changed in each version, for developers. People playing the game see the notes in `version.js` instead.
+The newest version is first, and must match `version` in `version.js`. The checks fail if it doesn't.
+
+Use these headings when they apply: Added, Changed, Fixed, Removed, Security, **Saved data** (any change to what is stored, and how it is upgraded).
+
+Versions up to 1.8.1 were copied from `version.js` when this file was started.
+
+## [1.8.1] - 2026-12-30
+
+### Changed
+- Vote on ideas uses the same screen as our other apps. Votes you already sent are kept.
+- For developers: rules, automatic checks and tests. No file that people download changed for this.
+
+## [1.8.0] - 2026-12-30
+
+### Changed
+- Vote on ideas, under Pause: give a thumbs up or a thumbs down to ideas for the game. You have only a few thumbs up, so pick the ones you want most.
+- The same screen shows what’s planned and what’s already here. The list can change every Sunday.
+- Votes send your thumbs and a random number for your phone, so each phone counts once. No name or email.
+
+## [1.7.0] - 2026-12-29
+
+### Changed
+- Under Feedback, choose Comment when it isn’t an idea, a problem or a question.
+
+## [1.6.1] - 2026-12-29
+
+### Changed
+- A warning shows if your phone can’t save. Before, you weren’t told.
+- If a save is ever damaged, a copy is put aside and a message tells you.
+- The feedback screen and Help now say that feedback includes a random number for your phone. It always did, and it isn’t your name or email.
+
+## [1.6.0] - 2026-12-26
+
+### Changed
+- Starting or joining a room, sending feedback and checking for updates show a message until they’re finished.
+- A message covers the screen until it’s finished, so an extra tap can’t do anything by mistake. Then it tells you what happened.
+
+## [1.5.2] - 2026-12-26
+
+### Changed
+- More of our apps is now its own choice in the menu. It opens the list of all our apps.
+- Credits is now called About this app. It still shows who made it.
+
+## [1.5.1] - 2026-12-26
+
+### Changed
+- The read aloud button is now a letter A with sound waves, so it doesn’t look like a volume switch.
+
+## [1.5.0] - 2026-12-26
+
+### Changed
+- Play with friends: share a short code and everyone gets the same puzzle on their own device. It’s optional, and it’s under Pause.
+- Everyone picks their own level, so a beginner on Mini can play alongside an expert on Hard.
+- Together shows only who has finished. Friendly race also shows how far along everyone is, and anyone can keep theirs private.
+- Your own puzzles stay just as you left them.
+
+## [1.4.0] - 2026-12-26
+
+### Changed
+- Fantastic, a new color theme with rainbow bunting.
+- Send feedback or a star rating from the speech bubble at the top. No name or email needed.
+- Share the game with a link or a code to scan, and share your result when you finish a puzzle.
+- Save a backup of your puzzles, times and settings, and bring it back on any phone. It’s in Settings, under Pause.
+- Help has a search box and fits on one screen.
+- Any screen can read itself aloud, and Settings can speak each square and number as you play.
+- Credits, with a link to all of our apps.
+- The update message now shows which version you have and which one is ready.
+
+## [1.3.0] - 2026-12-25
+
+### Changed
+- Moving in: if you played the older version on Claude, its new “We’ve moved” button brings your puzzles, best times and settings here.
+
+## [1.2.0] - 2026-12-25
+
+### Changed
+- Install setup: step-by-step help for putting the game on your Android phone, iPhone, iPad or computer. Find it under Pause or Help.
+- On phones that allow it, one tap installs the game.
+- Help now explains how updates work.
+
+## [1.1.0] - 2026-12-25
+
+### Changed
+- New Mini level: a quick 6 by 6 puzzle that uses only the numbers 1 to 6, with big, easy-to-tap squares.
+- Mini keeps its own puzzle, best time and solved count, just like the other levels.
+
+## [1.0.0] - 2026-12-25
+
+### Added
+- Huzzah Sudoku has its own home on the web. Install it on your phone and play without a signal.
+- As many puzzles as you like in Easy, Medium and Hard, with notes, hints and undo.
+- Six color themes, light or dark, four number sizes and five fonts.
+- Trumpets and a cheering crowd when you finish a puzzle.
