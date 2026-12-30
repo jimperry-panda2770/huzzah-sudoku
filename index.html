@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#f7bb1d"><link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Sudoku">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="rooms.css">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="rooms.css"><link rel="stylesheet" href="vote.css">
 <link rel="stylesheet" href="working.css">
 <style>
 @font-face{font-family:Figtree;src:url(font-figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
@@ -160,7 +160,7 @@ details p{padding:0 20px 14px;font-weight:400}
 <button class="alt" id="instm" hidden>Set up on your phone</button>
 <div class="two"><button class="alt" id="lookb">Colors and text</button><button class="alt" id="setb">Settings</button></div>
 <details><summary>This puzzle</summary><button class="alt" id="allnotes">Pencil in every possible note</button><button class="alt" id="restart">Start this puzzle over</button></details>
-<div class="two"><button class="alt" id="menuhelp">Help</button><button class="alt" data-do="feedback">Feedback</button><button class="alt" data-do="share">Share</button><button class="alt" data-do="credits">About this app</button><button class="alt" data-do="apps" style="grid-column:1/-1">More of our apps</button></div>
+<div class="two"><button class="alt" id="menuhelp">Help</button><button class="alt" data-do="feedback">Feedback</button><button class="alt" data-do="vote">Vote on ideas</button><button class="alt" data-do="share">Share</button><button class="alt" data-do="credits">About this app</button><button class="alt" data-do="apps">More of our apps</button></div>
 </div></section>
 <section class="sheet" id="prefs" role="dialog" aria-modal="true" aria-labelledby="prefsh" hidden>
 <h2 id="prefsh" style="font-size:40px">Settings</h2>
@@ -233,7 +233,7 @@ details p{padding:0 20px 14px;font-weight:400}
 </div>
 <audio id="fan" src="fanfare.mp3" preload="auto"></audio>
 <div id="update" role="status"></div><dialog id="sheet" aria-labelledby="sheet-title"></dialog><div id="ktoast" role="status" aria-live="polite"></div><div id="say" class="sr" role="status" aria-live="assertive"></div>
-<script src="version.js"></script><script src="working.js"></script><script src="saves.js"></script><script src="kit.js"></script><script src="maker.js"></script><script src="game.js"></script><script src="qrcode.js"></script><script src="rooms.js"></script>
+<script src="version.js"></script><script src="working.js"></script><script src="saves.js"></script><script src="kit.js"></script><script src="maker.js"></script><script src="game.js"></script><script src="qrcode.js"></script><script src="rooms.js"></script><script src="vote.js"></script>
 
 
 </body></html>

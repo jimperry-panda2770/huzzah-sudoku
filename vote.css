@@ -1,0 +1,7 @@
+/* Looks for Vote on ideas. The colors come from kit.css. */
+#sheet .vtabs { flex-wrap: nowrap; } #sheet .vtabs label { padding: 0 .3rem; text-align: center; line-height: 1.15; }
+#sheet #vl { display: grid; gap: .6rem; } #sheet #vl h3 { margin: .2rem 0 -.6rem; color: var(--s); } #sheet #vl ul { list-style: none; margin: 0; padding: 0; display: grid; }
+#sheet .idea { display: flex; align-items: center; gap: .8rem; margin: 0; padding: .55rem 0; border-bottom: 1px solid var(--r); } #sheet .idea > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+#sheet .idea:last-child { border-bottom: 0; } #sheet .idea h4 { margin: 0; font: inherit; font-weight: 700; } #sheet .idea p { font-weight: 400; }
+#sheet .thumbs { display: flex; gap: .4rem; flex: none; } #sheet .thumbs button { width: 3rem; height: 3rem; display: grid; place-items: center; border: 2px solid var(--e); border-radius: 12px; }
+#sheet .thumbs .down { transform: rotate(180deg); } #sheet .thumbs [aria-pressed=true] { background: var(--k); border-color: var(--k); color: var(--onk); } #sheet .thumbs [aria-pressed=true] .ico { fill: currentColor; }
