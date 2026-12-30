@@ -21,7 +21,7 @@ If `version.js` is not changed, players keep the old copy.
 | `maker.js` | Makes the puzzles |
 | `kit.js`, `kit.css` | Parts shared with the other apps: help, feedback, updates, sharing, read aloud |
 | `rooms.js`, `rooms.css` | Optional rooms for playing with friends, shared with Stardust 2048 |
-| `vote.js`, `vote.css` | Vote on ideas. The list comes from the App Feedback script. Made to be shared with the other apps |
+| `vote.js`, `vote.css` | Vote on ideas. The list comes from the App Feedback script. The same in every app that has it |
 | `qrcode.js` | QR Code Generator by Kazuhiko Arase, MIT license |
 | `version.js` | Version number, what's-new notes and web addresses |
 | `saves.js` | Warns when saving fails, and keeps a copy of a damaged save. The same in every app that has it |
