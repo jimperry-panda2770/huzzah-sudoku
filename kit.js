@@ -81,7 +81,7 @@ async function shareText(text) {
   try { await navigator.clipboard.writeText(text + ' ' + APP.url); toast('Copied. Paste it into a message.'); } catch { toast(APP.url); }
 }
 ACTIONS.share = () => open('Share this app', `<img class="qr" src="qr.svg" alt="QR code that opens ${APP.name}" width="230" height="230"><p class="center">Someone nearby can point their camera at this.</p><button class="btn main" type="button" data-do="sharelink">Send the link</button>`);
-ACTIONS.sharelink = () => shareText(APP.invite || `Try ${APP.name}.`);
+ACTIONS.sharelink = () => shareText(APP.invite || `Try ${APP.name}.`, APP.url); // rooms.js replaces shareText(), and needs the link
 let offer = null; const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); offer = e; });
 addEventListener('appinstalled', () => { offer = null; toast(`Installed. Look for ${APP.name} on your Home Screen.`); });

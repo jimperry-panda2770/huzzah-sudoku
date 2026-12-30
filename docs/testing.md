@@ -44,7 +44,6 @@ A new screen that shows words from people, files or a service belongs in `inject
 
 The tests name each of these.
 
-- **Sharing leaves out the game's link.** `rooms.js` has its own `shareText()`, which replaces the kit's and expects to be given a link. So Send the link and Share my result send no link, and copying ends in "undefined". Stardust isn't affected, because its newer kit keeps its names to itself.
 - **A damaged save can leave the game stuck.** If the save on the device can still be read, but its level is unknown, a puzzle has parts missing, or today's count or the best times are empty, the game stops, even after a reload. The game never saves one like that by itself. A save that can't be read at all is handled: it is put aside, and the person is told. `boot()` in `game.js` needs the same care as `check()`, and `data.spec.js` has the examples.
 - **A square with notes is read aloud as "empty".** People who use a screen reader don't hear its notes.
 - **Undo looks pale** when there is nothing to undo, but isn't marked as turned off.

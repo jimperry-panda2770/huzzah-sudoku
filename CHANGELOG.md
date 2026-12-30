@@ -7,6 +7,14 @@ Use these headings when they apply: Added, Changed, Fixed, Removed, Security, **
 
 Versions up to 1.8.1 were copied from `version.js` when this file was started.
 
+## [1.8.2] - 2026-12-30
+
+### Fixed
+- Send the link and Share my result include the game's link again. `rooms.js` replaces the kit's `shareText()` with its own, which has to be given a link. `kit.js` and `game.js` now give it one, so `rooms.js` stays the same as in Stardust 2048.
+
+### Saved data
+- No change.
+
 ## [1.8.1] - 2026-12-30
 
 ### Changed
