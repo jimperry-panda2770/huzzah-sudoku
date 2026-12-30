@@ -6,7 +6,7 @@ const COLORS=['tournament','ocean','garden','berry','sunset','stone','fantastic'
 const LOOK={color:'tournament',mode:'auto',size:1,font:'clean',hc:false};
 let flagsFor='',S,sel=-1,noteMode=false,open='',yes=null,popAt=-1,toastT;
 const day=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const save=()=>Saves.write(KEY,JSON.stringify(S));
 const playing=()=>!open&&!sheet.open;
 // a room's puzzle has its own place, so it never replaces your own
 const LVL=()=>S.level==='room'?G().l:S.level;
@@ -207,7 +207,7 @@ function merge(o){for(const l of LV){if(o.games[l]&&o.moved[l]&&!o.games[l].done
     if(o.best[l])S.best[l]=Math.min(S.best[l]||1e9,o.best[l]);if(o.by[l])S.by[l]=(S.by[l]||0)+o.by[l]}
   S.total+=o.total;if(S.today.d!==day())S.today={d:day(),n:0};S.today.n+=o.today.n;S.unpacked=1;sel=-1;show('');draw();save();menu('Welcome home')}
 addEventListener('hashchange',()=>{if(location.hash.startsWith('#save='))location.reload()});
-const boot=()=>{let o=null;const box=unpack();try{o=JSON.parse(localStorage.getItem(KEY))}catch{}
+const boot=()=>{let o=null;const box=unpack();o=Saves.read(KEY,x=>x?.games);
   const played=o&&o.games&&(o.total||Object.values(o.games).some(g=>g.u.length)),fresh1=box&&!played;
   if(fresh1){o={...box,unpacked:1,ver:APP.version};if(!o.games[o.level])delete o.games[o.level]}
   S=o&&o.games?o:{level:'easy',games:{},today:{d:day(),n:0},total:0,best:{},opt:{}};
@@ -237,7 +237,7 @@ const TOPICS=[
 ['Playing with friends',['It’s optional, and it’s under Pause. One person starts a room and shares its code, like DUCK42. Everyone gets the same puzzle on their own device.','Pick any level you like. People on the same level have the same puzzle, and you can change your level any time by tapping the code at the top.','<b>Together</b> has no clock, places or progress. The room only shows who has finished.','<b>Friendly race</b> shows how far along everyone is and who finishes first. Check “Keep my progress private” and nobody sees yours.','When the host deals another puzzle, start it when you’re ready. Leave any time: nobody gets a message, and you can finish your puzzle.']],
 ['Colors, text and keyboard',['Under Pause, Colors and text has seven themes, light and dark, four number sizes, five fonts and high contrast. Wrong numbers get a wavy underline as well as a color.','With a keyboard: arrow keys move, 1 to 9 fill, Backspace erases, N is notes, Z is undo and P pauses.']],
 ['Sound and reading aloud',['The music note turns all sound on or off.','The letter A with sound waves on a screen reads it aloud in your phone’s own voice. Tap it again to stop.','In Settings, Say squares and numbers speaks each square you tap and each number you place. To change the voice or speed, use your phone’s text-to-speech settings.']],
-['Saving, backups and privacy',['Your puzzles, times and settings save by themselves on this device. There are no accounts, ads or tracking.','Playing with friends is optional. If you use a room, your name, level and progress go to the app’s private storage so the room can work, and your friends see them. If you keep your progress private, it isn’t sent at all. Rooms clear after about a day, and nothing about who won is kept.','Clearing your browser’s data erases them. Save a backup in Settings under Pause, and bring it back there on any phone.','If you send feedback, it includes your stars, your comment and the game’s version, but not your name or email.']],
+['Saving, backups and privacy',['Your puzzles, times and settings save by themselves on this device. There are no accounts, ads or tracking.','Playing with friends is optional. If you use a room, your name, level and progress go to the app’s private storage so the room can work, and your friends see them. If you keep your progress private, it isn’t sent at all. Rooms clear after about a day, and nothing about who won is kept.','Clearing your browser’s data erases them. Save a backup in Settings under Pause, and bring it back there on any phone.','If you send feedback, it includes your stars, your comment, the game’s version and a random number that stays the same for this game on this phone. It doesn’t include your name or email.']],
 ['Installing and updates',['Open Pause, then Set up on your phone, to put the game on your Home Screen. It then works without a signal.','When there’s an update, a message says which version you have, which one is ready and the main change. In the middle of a puzzle, a dot on the Pause button waits instead.','It installs only when you tap Update now, and your puzzles stay put.']]];
 APP.invite='Try Huzzah Sudoku. Unlimited puzzles, and trumpets when you finish.';
 APP.thanks='With thanks to the makers of the Figtree, Bitter, Lexend, Nunito, Grenze Gotisch and Atkinson Hyperlegible fonts, eSpeak NG for the voices in the cheering crowd, and Kazuhiko Arase for the code that draws room QR codes. Read aloud icon by Microsoft, from Fluent System Icons.';

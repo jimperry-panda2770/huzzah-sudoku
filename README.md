@@ -23,6 +23,7 @@ If `version.js` is not changed, players keep the old copy.
 | `rooms.js`, `rooms.css` | Optional rooms for playing with friends, shared with Stardust 2048 |
 | `qrcode.js` | QR Code Generator by Kazuhiko Arase, MIT license |
 | `version.js` | Version number, what's-new notes and web addresses |
+| `saves.js` | Warns when saving fails, and keeps a copy of a damaged save. The same in every app that has it |
 | `sw.js` | Offline play and updates |
 | `manifest.webmanifest`, `icon-*.png` | Home screen name and icon |
 | `fanfare.mp3` | The victory fanfare |
