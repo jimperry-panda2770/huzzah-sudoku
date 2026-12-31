@@ -1,6 +1,6 @@
 {
   "name": "huzzah-sudoku",
-  "version": "1.9.0",
+  "version": "1.9.1",
   "private": true,
   "description": "Checks and tests for Huzzah Sudoku. The game itself needs none of this.",
   "engines": {

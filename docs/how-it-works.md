@@ -70,6 +70,8 @@ Any change to a file people download needs a higher version. Otherwise it never 
 
 `snapshot.js` covers everything that isn't marked `data-safe`. The board and the screens in front of it are marked, because they hold only the game's own words and numbers. In a room, its code at the top is marked `data-private`, and the room's menus stay covered. **Never mark a part that shows a name, a room code or anything a person typed.** `standards.spec.js` checks each of these with a made-up room.
 
+`leaveOut` in `version.js` leaves the pause screen out, so the picture shows the puzzle behind it.
+
 ## How it differs from the template
 
 - It uses the shared kit, without changes. `names.js` lists the names the game uses from it, and `menus.css` gives it the game's colors.

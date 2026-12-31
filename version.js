@@ -3,7 +3,7 @@
 self.APP = {
   id: 'huzzah-sudoku',
   name: 'Huzzah Sudoku',
-  version: '1.9.0',
+  version: '1.9.1',
   url: 'https://jimperry-panda2770.github.io/huzzah-sudoku/',
   // The address of the App Feedback script. It adds feedback and votes, and gives back only the ideas chosen for the voting list.
   inbox: 'https://script.google.com/macros/s/AKfycbxWFeZYZ_jLXmRfDBljal0DpfrA0Yle0DkfC4VlBH9cVe7kCep90bylw1IdiAhgvQhCvg/exec',
@@ -14,7 +14,13 @@ self.APP = {
   // The words beside the box for app details in Feedback.
   contextLabel: 'Include what I was playing',
   qr: 'qr.svg',
+  // The picture for feedback leaves the pause screen out, so it shows the game behind it.
+  leaveOut: '#menu',
   notes: [
+    { version: '1.9.1', date: 'December 31, 2026', main: 'From Pause, the picture in Feedback shows your game.', items: [
+      'When you send feedback from Pause and add a picture, it shows your puzzle instead of the Pause screen.',
+      'Names and room codes are still covered, and it still goes only if you tick its box.'
+    ] },
     { version: '1.9.0', date: 'December 30, 2026', main: 'Your phone’s Back button works, and Feedback can include a picture.', items: [
       'Your phone’s Back button pauses the game, or closes what’s open. From the pause screen, press it twice to leave.',
       'Feedback is on every screen, even the walkthrough. You can send another without starting over.',
