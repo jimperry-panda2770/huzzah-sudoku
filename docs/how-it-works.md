@@ -50,7 +50,7 @@ In a room, everyone's phone makes the puzzle itself from the same number, with `
 
 | To | When | What is sent |
 | --- | --- | --- |
-| The App Feedback script (Google) | When someone presses Send | Stars, kind, comment, the version and random numbers. Nothing about the puzzle |
+| The App Feedback script (Google) | When someone presses Send | Stars, kind, comment, the version and random numbers. Also which screen, level and settings they were using, unless they untick it, and a picture of the screen, only if they tick it. Never a room's code, its names, or progress in it |
 | The App Feedback script (Google) | When someone opens or sends Vote on ideas | To open it, only the game's name. To vote, the thumbs and random numbers |
 | The rooms script (Google) | Only in a room someone started or joined | The name they typed, their level, and progress as a percent. With "Keep my progress private", no progress |
 
@@ -62,10 +62,18 @@ The tests check each of these. A new address needs Jim's approval, and goes in b
 
 Any change to a file people download needs a higher version. Otherwise it never reaches their devices.
 
+## The Back button
+
+`depth()` and `goBack()` in `game.js` say where Back goes. The pause screen is the first screen, and playing is one step deeper. So Back pauses the puzzle, and from the pause screen a second press leaves. A new screen in front of the board has to be added to both. Pop-ups from the kit close by themselves.
+
+## The picture for feedback
+
+`snapshot.js` covers everything that isn't marked `data-safe`. The board and the screens in front of it are marked, because they hold only the game's own words and numbers. In a room, its code at the top is marked `data-private`, and the room's menus stay covered. **Never mark a part that shows a name, a room code or anything a person typed.** `standards.spec.js` checks each of these with a made-up room.
+
 ## How it differs from the template
 
-- **It still has its older `kit.js` and `kit.css`.** `olderKit` in `scripts/app-facts.js` says so, and `npm run check:kit` allows it. `working.js`, `saves.js`, `vote.js` and their styles are already the shared ones, and are compared.
+- It uses the shared kit, without changes. `names.js` lists the names the game uses from it, and `menus.css` gives it the game's colors.
 - Its own saving code, in `game.js`.
 - Most looks are inside `index.html`, so the security policy allows inline styles. It never allows inline code.
-- `rooms.js` and `rooms.css` are shared with Stardust 2048. Stardust's copy has small extra marks for its newer kit.
+- `rooms.js` and `rooms.css` are the same files as in Stardust 2048. Change them in both.
 - `qrcode.js` is other people's code, kept exactly as it came. `qr.svg` has to be made again if the game's address ever changes.

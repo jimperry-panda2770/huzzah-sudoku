@@ -7,6 +7,23 @@ Use these headings when they apply: Added, Changed, Fixed, Removed, Security, **
 
 Versions up to 1.8.1 were copied from `version.js` when this file was started.
 
+## [1.9.0] - 2026-12-30
+
+### Added
+- The phone's Back button pauses the game, or closes what's open. From the pause screen, a second press leaves.
+- Feedback on every screen, even the walkthrough, and Send another.
+- Feedback can include a picture of the screen, only if its box is ticked. Everything is covered unless it's marked `data-safe`: a room's code, the names in it and boxes people type in never show.
+- Feedback can say which screen, level and settings were in use. People see it first, and can untick it. In a room, no time or progress.
+
+### Changed
+- The game uses the shared kit 2.2.1 from PWA-Template. `kit.js` and `kit.css` are no longer the game's own, and `olderKit` is gone from `scripts/app-facts.js`. The game's colors for it are in `menus.css`, and the names it uses in `names.js`.
+- `rooms.js` and `rooms.css` are now the same files as in Stardust 2048.
+- Auto is called System, under Colors and text.
+- Reading aloud uses only voices stored on the phone. Without one, the button is hidden.
+
+### Saved data
+- No change.
+
 ## [1.8.2] - 2026-12-30
 
 ### Fixed

@@ -1,6 +1,6 @@
 'use strict';
 // Offline use, the service worker and installing.
-const fs = require('node:fs'), { test, expect, FOLDER, saved, sheet, resume, more, game } = require('./site.js'), { data } = require('../samples.js'), { offlineFiles } = require('../../scripts/project.js');
+const fs = require('node:fs'), { test, expect, FOLDER, saved, sheet, feed, resume, more, game } = require('./site.js'), { data } = require('../samples.js'), { offlineFiles } = require('../../scripts/project.js');
 
 test('every file is kept on the device, in this app’s own folder', async ({ page, site }) => {
   await site.open(page); await site.ready(page); const state = await page.evaluate(async () => { const r = await navigator.serviceWorker.ready, names = await caches.keys(), kept = []; for (const n of names) for (const q of await (await caches.open(n)).keys()) kept.push(new URL(q.url).pathname); return { scope: new URL(r.scope).pathname, names, kept: kept.sort() }; });
@@ -9,7 +9,7 @@ test('every file is kept on the device, in this app’s own folder', async ({ pa
 
 test('without a signal it opens, saves, makes new puzzles, and shows every screen', async ({ page, context, site }) => {
   await site.open(page); await site.ready(page); await context.setOffline(true); await page.reload(); await resume(page); await page.locator('#hint').click(); await page.reload(); await expect(page.locator('#menuh')).toHaveText('Welcome back'); expect((await game(page)).h).toBe(1); await resume(page); await page.locator('[data-l=medium]').click(); expect((await game(page)).p).toHaveLength(81);
-  for (const name of ['Help', 'Play with friends', 'Feedback', 'Share', 'About this app']) { await more(page, name); await expect(sheet(page).locator('h2')).toBeVisible(); await page.keyboard.press('Escape'); await resume(page); }
+  for (const name of ['Help', 'Play with friends', 'Feedback', 'Share', 'About this app']) { await more(page, name); await expect((name === 'Feedback' ? feed(page) : sheet(page)).locator('h2')).toBeVisible(); await page.keyboard.press('Escape'); await resume(page); }
   const second = await context.newPage(); await second.goto(`${site.url}?from=home`); await expect(second.locator('header h1')).toBeVisible(); expect(await page.evaluate(async () => (await Promise.all(['qr.svg', 'icon-512.png', 'font-lexend.woff2', 'fanfare.mp3'].map(f => fetch(f)))).every(r => r.ok))).toBe(true);
 });
 
