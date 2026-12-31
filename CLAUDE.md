@@ -41,6 +41,7 @@ Commit titles start with the version when it changes: `v1.2.0: Add weekly totals
 5. Don't add packages or frameworks without a clear need and Jim's approval. Nothing in `node_modules` may reach the people using the app.
 6. Test information is always made up. Never use a real person, or a room code that someone might be using.
 7. Someone who keeps their progress private in a room sends none of it.
+8. A room's code, names and progress never go into feedback. `rooms.js` marks them, and `APP.context` never mentions them.
 
 ## Versions
 - `version.js` is the source of the version and what people read. `CHANGELOG.md` is for developers. Both change together, or the checks fail.
@@ -50,10 +51,11 @@ Commit titles start with the version when it changes: `v1.2.0: Add weekly totals
 ## What the game needs to keep
 - Help with the version at the top and a search box, and a walkthrough with moving pictures.
 - "Update ready: X to Y" with Update now, What's new and Later. In the middle of a puzzle, a dot on Pause waits instead. Nothing installs without a yes while the game is open.
-- Feedback at the top: 1 to 5 stars, then Idea, Problem, Question or Comment.
+- Feedback on every screen: 1 to 5 stars on one row, then Idea, Problem, Question or Comment. A picture of the screen is optional, starts unticked, and covers everything about a room.
+- The phone's Back button pauses, closes what's open, goes back a step in the walkthrough, and needs a second press to leave from the pause screen.
 - **Vote on ideas**, on the pause screen.
 - **About this app** credits Jim Perry, then Claude, then outside sources. It never says where information is stored.
-- Seven themes, always including Fantastic, light and dark, high contrast, four number sizes, five fonts and read aloud. A wrong number has a wavy line as well as a color. The read aloud icon is the letter A with sound waves, never a speaker.
+- Seven themes, always including Fantastic, light and dark, high contrast, four number sizes, five fonts and read aloud. Light and dark is called System, Light and Dark. A wrong number has a wavy line as well as a color. The read aloud icon is the letter A with sound waves, never a speaker.
 - **Every puzzle has one answer and never needs a guess.** `maker.js` removes a number only while plain logic still solves the puzzle.
 - Each level keeps its own puzzle, best time and count. A puzzle finished with hints never sets a best time.
 - **`makeFrom()` must keep giving the same puzzle for the same number.** Friends in a room depend on it, also while they have different versions.
@@ -64,11 +66,9 @@ Commit titles start with the version when it changes: `v1.2.0: Add weekly totals
 - The board and its buttons fit without scrolling.
 
 ## The shared parts
-**`kit.js` and `kit.css` are this game's own older kit.** It hasn't moved to PWA-Template's shared kit yet. That move is separate work with its own approval. Until then `olderKit` in `scripts/app-facts.js` says so. Take it out in the pull request that moves the game. Don't copy parts of the new kit in one at a time.
+**Never edit a kit file inside the game,** not even one line: `kit.js`, `kit.css`, `working.js`, `working.css`, `saves.js`, `back.js`, `back.css`, `vote.js`, `vote.css` and `snapshot.js`. Put the difference in `APP` settings in `version.js`, or in the game's own files. If nothing fits, stop and tell Jim: the kit needs a new setting in PWA-Template first. `npm run check:kit` fails when a copy was changed.
 
-**Never edit `working.js`, `working.css`, `saves.js`, `vote.js` or `vote.css` inside the game.** They are the same in every app. `npm run check:kit` fails when a copy was changed.
-
-`rooms.js` and `rooms.css` are shared with Stardust 2048. Change them in both. Stardust's copy already has small extra marks that its newer kit needs.
+`rooms.js` and `rooms.css` are the same files as in Stardust 2048. Change them in both.
 
 ## Pull requests
 Fill in every part of `.github/PULL_REQUEST_TEMPLATE.md`: purpose, changes, files, tests really run, saved information, security, limits, publishing and what to try by hand.
@@ -80,8 +80,9 @@ Fill in every part of `.github/PULL_REQUEST_TEMPLATE.md`: purpose, changes, file
 | `game.js` | Playing, drawing, saving, walkthrough, settings, backups, Help |
 | `maker.js` | Makes and solves puzzles |
 | `rooms.js`, `rooms.css` | Optional rooms for friends |
-| `kit.js`, `kit.css` | The older kit: help, feedback, updates, sharing, read aloud |
-| `working.js`, `working.css`, `saves.js`, `vote.js`, `vote.css` | Shared with our other apps |
+| `names.js` | The names from the shared kit that the game uses |
+| `menus.css` | The game's colors for the kit's menus and messages |
+| `kit.js`, `kit.css`, `working.js`, `working.css`, `saves.js`, `back.js`, `back.css`, `snapshot.js`, `vote.js`, `vote.css` | The shared kit, the same in every app. **Never edit it here** |
 | `version.js`, `CHANGELOG.md` | Version and notes |
 | `sw.js` | Offline use, sound and updates. Change it only with great care |
 | `qrcode.js` | Other people's code. Never edit it |

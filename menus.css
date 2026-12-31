@@ -1,0 +1,20 @@
+/* Gives the shared kit this game's colors, for its menus, Feedback and messages. They follow the theme, and System, Light or Dark, like the board does. */
+:root {
+  --kit-bg: var(--paper); --kit-ink: var(--ink); --kit-soft: color-mix(in srgb, var(--ink) 78%, var(--paper)); --kit-line: var(--line); --kit-edge: color-mix(in srgb, var(--ink) 60%, var(--paper));
+  --kit-main: var(--btn); --kit-on: #fff; --kit-pick: var(--sel); --kit-onpick: var(--onsel); --kit-focus: var(--sel);
+  --kit-font: 400 1rem/1.4 var(--font, Figtree, system-ui, sans-serif); --kit-update: fixed;
+}
+:root.hc { --kit-soft: var(--ink); --kit-line: var(--ink); --kit-edge: var(--ink); }
+/* Larger numbers make the words in menus larger too */
+[data-z="2"] :is(#ksheet, #kfeed, #leave, dialog.working) { --kit-font: 400 1.15rem/1.4 var(--font, Figtree, system-ui, sans-serif); }
+[data-z="3"] :is(#ksheet, #kfeed, #leave, dialog.working) { --kit-font: 400 1.3rem/1.4 var(--font, Figtree, system-ui, sans-serif); }
+/* The buttons in the corners of each screen in front of the board: Feedback on the left, reading aloud on the right */
+.rd, .talk { position: absolute; top: 10px; }
+.rd { right: 8px; }
+.rd.on { background: var(--btn); color: #fff; }
+.talk { left: 8px; }
+/* The titles between those corners. The two wide fonts need smaller letters, and on a short screen the title keeps clear of the corners */
+:root:is([data-f=clear], [data-f=wide]) :is(#look, #prefs, #tour, #setup, #ask) h2 { font-size: clamp(21px, 6.6cqw, 34px) !important; }
+@container (max-height: 700px) { :is(#look, #prefs, #tour, #setup, #ask) h2 { max-width: calc(100cqw - 108px); } }
+/* Without a voice on the phone, Skip stands alone */
+html[data-voice=no] #tour .two:has(#ts) { grid-template-columns: 1fr; }

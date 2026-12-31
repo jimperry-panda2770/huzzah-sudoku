@@ -17,7 +17,10 @@ It installs to the home screen and works offline. There are no accounts, no ads 
 | `index.html` | The screens and their looks |
 | `game.js` | Playing, saving and backups |
 | `maker.js` | Makes the puzzles |
-| `kit.js`, `kit.css` | Parts shared with the other apps: help, feedback, updates, sharing, read aloud |
+| `kit.js`, `kit.css` | Help, feedback, updates, sharing and read aloud. Part of the shared kit, never changed here |
+| `back.js`, `back.css` | The phone's Back button. Part of the shared kit, never changed here |
+| `snapshot.js` | The picture of the screen for feedback, with names and room codes covered. Part of the shared kit, never changed here |
+| `names.js`, `menus.css` | The names the game uses from the kit, and the game's colors for it |
 | `rooms.js`, `rooms.css` | Optional rooms for playing with friends, shared with Stardust 2048 |
 | `vote.js`, `vote.css` | Vote on ideas. The list comes from the App Feedback script. The same in every app that has it |
 | `qrcode.js` | QR Code Generator by Kazuhiko Arase, MIT license |

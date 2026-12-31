@@ -3,7 +3,7 @@
 self.APP = {
   id: 'huzzah-sudoku',
   name: 'Huzzah Sudoku',
-  version: '1.8.2',
+  version: '1.9.0',
   url: 'https://jimperry-panda2770.github.io/huzzah-sudoku/',
   // The address of the App Feedback script. It adds feedback and votes, and gives back only the ideas chosen for the voting list.
   inbox: 'https://script.google.com/macros/s/AKfycbxWFeZYZ_jLXmRfDBljal0DpfrA0Yle0DkfC4VlBH9cVe7kCep90bylw1IdiAhgvQhCvg/exec',
@@ -11,7 +11,18 @@ self.APP = {
   rooms: 'https://script.google.com/macros/s/AKfycbxooPNQAr-S6WaeXrYqQezRkjRx44gpg6K7YKqqFYE4wNmQlAvtsazmpmdoW8B1iGic/exec',
   // The page that lists all the apps. The menu and About this app link to it.
   more: 'https://jimperry-panda2770.github.io/app-list/',
+  // The words beside the box for app details in Feedback.
+  contextLabel: 'Include what I was playing',
+  qr: 'qr.svg',
   notes: [
+    { version: '1.9.0', date: 'December 30, 2026', main: 'Your phone’s Back button works, and Feedback can include a picture.', items: [
+      'Your phone’s Back button pauses the game, or closes what’s open. From the pause screen, press it twice to leave.',
+      'Feedback is on every screen, even the walkthrough. You can send another without starting over.',
+      'Feedback can include a picture of the screen you were on. It goes only if you tick its box, and tapping it shows all of it first. Names and room codes are covered.',
+      'Feedback can say which screen, level and settings you were using. You see it first, and can untick it.',
+      'Auto is now called System, under Colors and text. It still matches your phone.',
+      'Reading aloud uses only voices stored on your phone. If it has none, the button is hidden.'
+    ] },
     { version: '1.8.2', date: 'December 30, 2026', main: 'Sharing the game sends its link again.', items: [
       'Send the link and Share my result include the link to the game again. Before, only the words were sent.'
     ] },
