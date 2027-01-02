@@ -4,9 +4,8 @@ const $=i=>document.getElementById(i),popup=()=>!!document.querySelector('dialog
 const deal=({p,sol})=>{return{p,sol,v:p.slice(),n:p.map(()=>0),u:[],t:0,h:0,done:false}},fresh=l=>deal(make(l));
 const COLORS=['tournament','ocean','garden','berry','sunset','stone','fantastic'];
 // ---- the phone's Back button. The pause screen is the first screen, and leaving from it takes two presses
-function depth(){return open==='tour'?(S.tour?2:1)+at:open==='menu'||open==='win'?1:2}
+function depth(){return open==='menu'||open==='win'?1:2}
 function goBack(){
-  if(open==='tour'){if(at)tour(at-1);else if(S.tour){endTour();if(!open)menu()}else return false;return true}
   if(open==='ask'||open==='setup'){show('');return true}
   if(open==='menu'||open==='win')return false;
   menu();return true}
@@ -61,7 +60,7 @@ function beep(f,d=.12,at=0,type='triangle',vol=.14){if(!S.opt.snd)return;try{ac?
 const SFX={place(){beep(523);beep(784,.14,.06)},note(){beep(1100,.05,0,'sine',.1)},erase(){beep(300,.09);beep(220,.1,.06)},wrong(){beep(165,.2,0,'square',.05);beep(139,.25,.12,'square',.05)},line(){[523,659,784,1047].forEach((f,i)=>beep(f,.18,.05+i*.07))},num(at=0){[784,988,1175,1568,1175,1568].forEach((f,i)=>beep(f,.24,at+.05+i*.085,'sine',.17))},on(){[466,587,698].forEach((f,i)=>beep(f,.2,i*.09,'sawtooth',.06))}};
 function setSound(on){S.opt.snd=on;if(on)SFX.on();else{$('fan').pause();const b=$('snd');b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash')}draw();save()}
 function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,1900)}
-function show(id){hush();for(const s of['menu','ask','win','tour','look','prefs','setup'])$(s).hidden=s!==id;open=id;$('app').inert=!!id;if(id){$(id).scrollTop=0;$(id).querySelector('.big:not([hidden]),.alt').focus({preventScroll:true})}Back.need(depth())}
+function show(id){hush();for(const s of['menu','ask','win','look','prefs','setup'])$(s).hidden=s!==id;open=id;$('app').inert=!!id;if(id){$(id).scrollTop=0;$(id).querySelector('.big:not([hidden]),.alt').focus({preventScroll:true})}Back.need(depth())}
 const mark=()=>{const g=G();g.u.push([g.v.slice(),g.n.slice()]);if(g.u.length>200)g.u.shift()};
 function place(i,d){const g=G();g.v[i]=d;g.n[i]=0;popAt=i;if(S.opt.clean)for(const q of Q().PEERS[i])g.n[q]&=~(1<<d-1)}
 function chime(i){const g=G(),right=k=>g.v[k]===g.sol[k];if(g.v.every((v,k)=>right(k)))return;
@@ -110,20 +109,21 @@ const TOUR=[
 ['Help is close by','Undo takes back a move and Hint fills a square. The question mark opens Help, and Pause has colors, fonts, number sizes and a vote on new ideas.',[[[5,3,8,'',7,2,1,9,4]],[[5,3,8,6,7,2,1,9,4],3,'Hint'],[[5,3,8,'',7,2,1,9,4],3,'Undo']],['Undo','Hint']],
 ['Play all you like','Mini is a quick puzzle with just 1 to 6. Each level keeps its own puzzle, and New deals another. To play with friends, tap Pause. It’s up to you.',[[[1,'',3,4,'',6,'',3,''],-1,'Mini'],[['',3,8,'',7,'',1,9,''],-1,'Easy'],[['',3,'','',7,'',1,'',''],-1,'Medium'],[['','','','',7,'','','',4],-1,'Hard']],['Mini','Easy','Medium','Hard']],
 ['Sound on?','Finish a puzzle to hear trumpets and a cheering crowd. The music note up top turns sound on or off any time.',null,[]]];
-let at=0,fr=0,tourT;
 const small=n=>'<span class="n">'+[1,2,3,4,5,6,7,8,9].map(d=>`<span>${n.includes(d)?d:''}</span>`).join('')+'</span>';
-function frame(){const [,,F,K]=TOUR[at];if(!F){$('pic').innerHTML='<svg viewBox="0 0 440 180" width="350" height="143"><use href="#trum" transform="translate(222 0)"/><use href="#trum" transform="translate(218 0) scale(-1 1)"/></svg>';return}
-  const [c,p=-1,k]=F[fr%F.length];
-  $('pic').innerHTML='<div class="mb">'+c.map((v,i)=>`<span class="c ${i%3===2?'x':''} ${i>5?'y':''} ${i===p?'sel':''}">${String(v)[0]==='n'?small(v):v}</span>`).join('')+'</div>'+(K.length?'<div class="mk">'+K.map(x=>`<span class="${String(x).length>1?K.length>3?'t':'w':''} ${x===k?'on':''}">${x}</span>`).join('')+'</div>':'')}
-function tour(n){const last=n===TOUR.length-1;at=n;if(open!=='tour')show('tour');else Back.need(depth());hush();clearInterval(tourT);
-  $('tourh').textContent=TOUR[n][0];$('tourp').textContent=TOUR[n][1];
-  $('dots').innerHTML=TOUR.map((_,i)=>`<i class="${i===n?'on':''}"></i>`).join('');
-  $('tb').textContent=last?'Keep it quiet':'Back';$('tn').textContent=last?'Sound on':'Next';$('tb').disabled=!n;$('tb').style.opacity=n?1:.4;$('ts').textContent=last?'Go back':'Skip';
-  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;fr=calm&&TOUR[n][2]?TOUR[n][2].length-1:0;frame();
-  if(!calm&&TOUR[n][2])tourT=setInterval(()=>{fr++;frame()},1300)}
-function endTour(){clearInterval(tourT);S.tour=1;S.ver=APP.version;save();show('');if(!S.setup&&!installed()&&!S.installed)setup()}
-// read aloud in the device's own voice. Where it has none, the kit hides the button
-function aloud(){speak(TOUR[at][0]+'. '+TOUR[at][1])}
+const KS=$('ksheet');
+// the picture of step i, at frame f
+function scene(i,f){const [,,F,K]=TOUR[i];if(!F)return '<svg viewBox="0 0 440 180" width="245" height="100"><use href="#trum" transform="translate(222 0)"/><use href="#trum" transform="translate(218 0) scale(-1 1)"/></svg>';
+  const [c,p=-1,k]=F[f%F.length];
+  return '<div class="mb">'+c.map((v,i)=>`<span class="c ${i%3===2?'x':''} ${i>5?'y':''} ${i===p?'sel':''}">${String(v)[0]==='n'?small(v):v}</span>`).join('')+'</div>'+(K.length?'<div class="mk">'+K.map(x=>`<span class="${String(x).length>1?K.length>3?'t':'w':''} ${x===k?'on':''}">${x}</span>`).join('')+'</div>':'')}
+// The shared kit shows the steps: Back, "2 of 6" and Next, with read aloud, Feedback and an X at the top. Each step has its own moving picture
+let tourT,onPic=null,ticks=0;
+const walking=()=>KS.open?KS.querySelector('.pic'):null;
+function tick(){const p=walking();if(!p){clearInterval(tourT);onPic=null;return}if(p!==onPic){onPic=p;ticks=0}if(++ticks%5===0&&TOUR[+p.dataset.step][2])p.innerHTML=scene(+p.dataset.step,ticks/5)}
+function tour(){const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  Kit.walk('How to play',TOUR.map(([head,words,F],i)=>({head,html:`<div class="pic" data-step="${i}" aria-hidden="true">${scene(i,calm&&F?F.length-1:0)}</div><p>${words}</p>${F?'':`<button class="btn" type="button" data-do="toursound">${S.opt.snd?'Turn sound off':'Turn sound on'}</button>`}`})),{words:'own',then:endTour});
+  clearInterval(tourT);if(!calm)tourT=setInterval(tick,260)}
+// however it closes, it counts as seen. The first time, how to put the game on the phone comes next
+function endTour(){clearInterval(tourT);S.tour=1;S.ver=APP.version;save();if(!S.setup&&!installed()&&!S.installed)setup()}
 function ask(h,p,y,fn){$('askh').textContent=h;$('askp').textContent=p;$('yes').textContent=y;yes=fn;show('ask')}
 
 $('board').onpointerdown=e=>{const c=e.target.closest('.c');if(!c||open)return;sel=+c.dataset.i;draw();sayAt()};
@@ -165,10 +165,8 @@ const nextOne=()=>{if(S.level==='room'&&self.ROOM?.on)return ACTIONS.room();star
 $('new').onclick=()=>{const g=G();if(S.level==='room'&&self.ROOM?.on)return ACTIONS.room();g.u.length&&!g.done?ask('New puzzle?',`This ${LVL()} puzzle will be gone for good.`,'Deal a new one',nextOne):nextOne()};
 $('levels').onclick=e=>{const l=e.target.dataset.l;if(!l||l===S.level)return;sel=-1;if(!S.games[l]||S.games[l].done)start(l);else{S.level=l;draw();save()}};
 $('snd').onclick=()=>{setSound(!S.opt.snd);toast(S.opt.snd?'Sound on':'Sound off')};
-$('helpb').onclick=$('menuhelp').onclick=ACTIONS.help=()=>{help(TOPICS,'<button class="btn main" type="button" data-do="tour">Show me the walkthrough</button>');Kit.allSafe()}; // nothing a person typed is in Help, so a picture for Feedback can show it
-ACTIONS.tour=()=>{close();tour(0)};ACTIONS.install=()=>{close();setup()};
-$('tn').onclick=()=>{if(at<TOUR.length-1)return tour(at+1);endTour();setSound(true)};$('tb').onclick=()=>{if(at<TOUR.length-1)return at&&tour(at-1);endTour();if(S.opt.snd)setSound(false)};
-$('ts').onclick=()=>at===TOUR.length-1?tour(at-1):endTour();$('aloud').onclick=aloud;
+$('helpb').onclick=$('menuhelp').onclick=ACTIONS.help=()=>{help(TOPICS,'<button class="btn main" type="button" data-do="tour">Show me around</button>');Kit.allSafe()}; // nothing a person typed is in Help, so a picture for Feedback can show it
+ACTIONS.tour=()=>tour();ACTIONS.toursound=()=>{close();setSound(!S.opt.snd)};ACTIONS.install=()=>{close();setup()};
 $('pause').onclick=menu;$('resume').onclick=()=>show('');
 $('setb').onclick=()=>{opts();show('prefs')};$('prefsdone').onclick=()=>menu();
 $('prefs').addEventListener('click',e=>{const k=e.target.closest('[data-opt]')?.dataset.opt;if(!k)return;if(k==='snd')setSound(!S.opt.snd);else S.opt[k]=!S.opt[k];draw();save();opts()});
@@ -182,7 +180,7 @@ $('restart').onclick=()=>ask('Start over?','All your numbers and notes on this p
 $('yes').onclick=()=>yes();$('no').onclick=()=>show('');
 $('again').onclick=()=>{$('fan').pause();if(S.level==='room'&&self.ROOM?.on)show('');nextOne()};$('replay').onclick=sound;
 $('brag').onclick=()=>{const g=G();Kit.shareText(`Huzzah! I solved ${LVL()==='easy'?'an':'a'} ${LVL()} Sudoku in ${clock(g.t)}${g.h?` with ${g.h} hint${g.h>1?'s':''}`:''}.`)};
-addEventListener('keydown',e=>{if(popup())return;if(e.key==='Escape'&&open&&open!=='win'){open==='tour'?endTour():show('');return}if(open||e.ctrlKey&&e.key!=='z'||e.metaKey&&e.key!=='z')return;
+addEventListener('keydown',e=>{if(popup())return;if(e.key==='Escape'&&open&&open!=='win'){show('');return}if(open||e.ctrlKey&&e.key!=='z'||e.metaKey&&e.key!=='z')return;
   if(/^[1-9]$/.test(e.key))enter(+e.key);else if(e.key==='Backspace'||e.key==='Delete'||e.key==='0')erase();
   else if(e.key==='n')$('notes').click();else if(e.key==='z')undo();else if(e.key==='p'){e.preventDefault();menu()}
   else if(e.key.startsWith('Arrow')){e.preventDefault();const {N}=Q();if(sel<0)sel=0;else{const r=Math.floor(sel/N),c=sel%N,k=e.key;sel=k==='ArrowUp'?(r+N-1)%N*N+c:k==='ArrowDown'?(r+1)%N*N+c:k==='ArrowLeft'?r*N+(c+N-1)%N:r*N+(c+1)%N}draw();sayAt()}});
@@ -219,7 +217,7 @@ const boot=()=>{let o=null;const box=unpack();o=Saves.read(KEY,x=>x?.games);
   S=o&&o.games?o:{level:'easy',games:{},today:{d:day(),n:0},total:0,best:{},opt:{}};
   S.opt={snd:false,say:false,bad:true,clean:true,time:true,...LOOK,...S.opt};if(S.opt.big)S.opt.size=2;delete S.opt.big;S.by??={};
   if(S.level==='room'&&!(S.games.room&&LV.includes(S.games.room.l)))S.level='easy';if(!G())S.games[S.level]=fresh(S.level);
-  draw();save();if(!S.tour)tour(0);else if(fresh1)menu('Welcome home');else if(box&&!S.unpacked)ask('Bring your old puzzles?','Solved counts are added together and the faster best times are kept. Puzzles you’ve started here stay.','Bring them over',()=>merge(box));else if(G().done)winShow();else if(G().u.length)menu('Welcome back');
+  draw();save();if(!S.tour)tour();else if(fresh1)menu('Welcome home');else if(box&&!S.unpacked)ask('Bring your old puzzles?','Solved counts are added together and the faster best times are kept. Puzzles you’ve started here stay.','Bring them over',()=>merge(box));else if(G().done)winShow();else if(G().u.length)menu('Welcome back');
   lastVer=S.ver;if(S.tour){S.ver=APP.version;save()}};
 let lastVer;boot();
 
@@ -234,7 +232,7 @@ $('bkload').onchange=async e=>{const f=e.target.files[0];e.target.value='';let o
 // ---- reading aloud, in the phone's own voice
 function sayAt(){if(!S.opt.say||sel<0)return;const g=G(),{N,DIG}=Q(),v=g.v[sel],n=DIG.filter(d=>g.n[sel]&1<<d-1);speak(`Row ${Math.floor(sel/N)+1}, column ${sel%N+1}, ${v||(n.length?'notes '+n.join(', '):'empty')}`)}
 for(const s of['menu','look','prefs','win','ask','setup'])$(s).insertAdjacentHTML('beforeend',`<button class="ic rd" type="button" data-do="read" aria-label="Read this screen aloud">${icon('aloud')}</button>`);
-for(const s of['tour','look','prefs','win','ask','setup'])$(s).insertAdjacentHTML('beforeend',Kit.talkBtn('ic talk')); // the pause screen has its own Feedback button
+for(const s of['look','prefs','win','ask','setup'])$(s).insertAdjacentHTML('beforeend',Kit.talkBtn('ic talk')); // the pause screen has its own Feedback button
 
 const TOPICS=[
 ['The rules',['Fill every empty square so that each row, each column and each 3 by 3 box holds the numbers 1 to 9 once.','Mini is smaller: the numbers 1 to 6, in boxes three wide and two tall.','Every puzzle has just one answer, and you never have to guess.']],
@@ -244,7 +242,7 @@ const TOPICS=[
 ['Playing with friends',['It’s optional, and it’s under Pause. One person starts a room and shares its code, like DUCK42. Everyone gets the same puzzle on their own device.','Pick any level you like. People on the same level have the same puzzle, and you can change your level any time by tapping the code at the top.','<b>Together</b> has no clock, places or progress. The room only shows who has finished.','<b>Friendly race</b> shows how far along everyone is and who finishes first. Check “Keep my progress private” and nobody sees yours.','When the host deals another puzzle, start it when you’re ready. Leave any time: nobody gets a message, and you can finish your puzzle.']],
 ['Colors, text and keyboard',['Under Pause, Colors and text has seven themes, four number sizes, five fonts and high contrast. Wrong numbers get a wavy underline as well as a color.','Choose System, Light or Dark there too. System matches your phone.','With a keyboard: arrow keys move, 1 to 9 fill, Backspace erases, N is notes, Z is undo and P pauses.']],
 ['Sound and reading aloud',['The music note turns all sound on or off.','The letter A with sound waves on a screen reads it aloud in your phone’s own voice. Tap it again to stop.','In Settings, Say squares and numbers speaks each square you tap and each number you place. To change the voice or speed, use your phone’s text-to-speech settings.']],
-['The Back button',['Your phone’s Back button pauses the game, or closes what’s open. In the walkthrough, it goes back a step.','From the pause screen, or after you finish a puzzle, press it twice to leave. Your puzzle is saved.']],
+['The Back button',['Your phone’s Back button pauses the game, or closes what’s open. In How to play, use its own Back to go back a step.','From the pause screen, or after you finish a puzzle, press it twice to leave. Your puzzle is saved.']],
 ['Feedback',['Feedback is on every screen. Tap the speech bubble, or <b>Feedback</b> on the pause screen.','It can say which screen, level and settings you were using. You see it first, and can untick it.','You can add a picture of the screen. It goes only if you tick its box, and tapping it shows all of it first. From the pause screen, it shows your puzzle. Names and room codes are covered.']],
 ['Voting on ideas',['Open Pause, then Vote on ideas. Tap a thumbs up for the ideas you want most and a thumbs down for ones you don’t. Then tap Send my votes.','You have only a few thumbs up, and the screen shows how many are left. Tap a thumb again to take it back. You can change your votes any time.','Planned shows ideas that have been chosen, and Now live shows ones already in the game. The list can change every Sunday. Votes help decide what comes next, but the most votes don’t always win.']],
 ['Saving, backups and privacy',['Your puzzles, times and settings save by themselves on this device. There are no accounts, ads or tracking.','Playing with friends is optional. If you use a room, your name, level and progress go to the app’s private storage so the room can work, and your friends see them. If you keep your progress private, it isn’t sent at all. Rooms clear after about a day, and nothing about who won is kept.','Clearing your browser’s data erases them. Save a backup in Settings under Pause, and bring it back there on any phone.','If you send feedback, it includes your stars, your comment, the game’s version and a random number that stays the same for this game on this phone. It also says which screen, level and settings you were using, unless you untick that. You can add a picture of the screen. It goes only if you tick its box, and names and room codes are covered. Your name and email aren’t included.','If you vote on ideas, your thumbs are sent with that same random number, so each phone counts once.']],
@@ -252,11 +250,11 @@ const TOPICS=[
 APP.invite='Try Huzzah Sudoku. Unlimited puzzles, and trumpets when you finish.';
 APP.thanks='With thanks to the makers of the Figtree, Bitter, Lexend, Nunito, Grenze Gotisch and Atkinson Hyperlegible fonts, eSpeak NG for the voices in the cheering crowd, and Kazuhiko Arase for the code that draws room QR codes. Read aloud icon by Microsoft, from Fluent System Icons.';
 let touched=false;$('board').addEventListener('pointerdown',()=>touched=true);
-APP.busy=()=>touched||!!open; // never interrupts a puzzle or a walkthrough: the dot on Pause waits
+APP.busy=()=>touched||!!open||!!walking(); // never interrupts a puzzle or a walkthrough: the dot on Pause waits
 APP.waiting=()=>{$('newb').hidden=false;$('pause').classList.add('dot');$('pause').setAttribute('aria-label','Pause. An update is ready')};
 // what goes with feedback, if the person leaves it ticked. Never a room's code, its names or anyone's progress in it
-const MENUS=['Help','What’s new','Share this app','About this app','Vote on ideas'],pop=()=>{const t=document.querySelector('#ksheet[open] #sheet-title')?.textContent;return t&&(MENUS.includes(t)?t:'Play with friends')}; // a room's title is its code, so only these are named
-const screenName=()=>pop()||({tour:`Walkthrough, step ${at+1} of ${TOUR.length}`,menu:$('menuh').textContent==='Paused'?'Pause':$('menuh').textContent,look:'Colors and text',prefs:'Settings',setup:'Set up on your phone',ask:$('askh').textContent,win:'Puzzle solved'})[open]||'Playing';
+const MENUS=['Help','What’s new','Share this app','About this app','Vote on ideas'],pop=()=>{const t=document.querySelector('#ksheet[open] #sheet-title')?.textContent;const p=walking();return p?`Walkthrough, step ${+p.dataset.step+1} of ${TOUR.length}`:t&&(MENUS.includes(t)?t:'Play with friends')}; // a room's title is its code, so only these are named
+const screenName=()=>pop()||({menu:$('menuh').textContent==='Paused'?'Pause':$('menuh').textContent,look:'Colors and text',prefs:'Settings',setup:'Set up on your phone',ask:$('askh').textContent,win:'Puzzle solved'})[open]||'Playing';
 APP.context=()=>{const o=S.opt,g=G(),room=S.level==='room',left=g.v.filter((v,i)=>v!==g.sol[i]).length,on=(k,w)=>`${w} ${o[k]?'on':'off'}`;
   return `Screen: ${screenName()}. Level: ${cap(LVL())}${room?', in a room':`. Time ${clock(g.t)}, ${left} to go, ${g.h} ${g.h===1?'hint':'hints'}`}. Notes ${noteMode?'on':'off'}. Theme: ${cap(o.color)}, ${Kit.MODES[o.mode]}, number size ${['Small','Medium','Large','Extra large'][o.size]}, font ${{clean:'Clean',round:'Round',book:'Book',clear:'Easy to read',wide:'Wide'}[o.font]}${o.hc?', high contrast':''}. ${on('snd','Sound')}, ${on('bad','mark wrong numbers')}, ${on('clean','tidy notes')}, ${on('time','timer')}, ${on('say','say squares')}.`};
 // what the optional rooms need to know about this game

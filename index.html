@@ -141,14 +141,11 @@ header{display:flex;align-items:center;gap:2px}
 .sheet details .alt{width:100%;border:0!important;border-top:1px solid var(--line)!important;border-radius:0}
 .sheet details p{padding:0 20px 14px;font-weight:400}
 .sheet .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.lnk{min-height:44px;text-decoration:underline;font-weight:700}
-#pic{height:150px;display:flex;align-items:center;justify-content:center;gap:26px}
+#ksheet .pic{min-height:150px;display:flex;align-items:center;justify-content:center;gap:26px}#ksheet .pic:has(svg){min-height:0}#ksheet .mb{flex:none}#ksheet .mk span{border:1px solid var(--edge)}@media(max-width:359px){#ksheet .pic{gap:10px}#ksheet .mk .t{padding:0 5px;min-width:0}}
 .mb{display:grid;grid-template:repeat(3,44px)/repeat(3,44px);background:var(--paper);border:3px solid var(--bold);border-radius:8px;overflow:hidden}
 .mb .c{font-size:25px}.mb .n{font-size:12px}
 .mk{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mk span{min-width:46px;height:44px;border-radius:10px;background:var(--paper);display:grid;place-items:center;font-size:22px;font-weight:700;padding:0 8px;box-shadow:0 3px 0 var(--edge)}
 .mk .t{font-size:15px}.mk .w{grid-column:1/-1;font-size:15px}.mk .on{background:var(--sel);color:var(--onsel);transform:translateY(3px);box-shadow:none}
-#tourp{min-height:92px}
-#dots{display:flex;gap:7px}#dots i{width:10px;height:10px;border-radius:50%;border:2px solid var(--ink)}#dots .on{background:var(--ink)}
 </style>
 <section class="sheet" data-safe id="menu" role="dialog" aria-modal="true" aria-labelledby="menuh" hidden>
 <h2 id="menuh">Paused</h2><p id="solvedline"></p>
@@ -212,12 +209,6 @@ header{display:flex;align-items:center;gap:2px}
 <div class="pick p3" id="setdev" role="group" aria-label="Your device"><button data-v="android">Android</button><button data-v="ios">iPhone, iPad</button><button data-v="pc">Computer</button></div>
 <ol id="setsteps"></ol><p id="setnote"></p>
 <div class="col"><button class="big" id="setgo" hidden>Install now</button><button class="alt" id="setcopy">Copy the game’s link</button><button class="alt" id="setdone">Not now, just play</button></div></section>
-<section class="sheet" data-safe id="tour" role="dialog" aria-modal="true" aria-labelledby="tourh" hidden>
-<h2 id="tourh" style="font-size:38px"></h2>
-<div id="pic" aria-hidden="true"></div><p id="tourp"></p>
-<div id="dots" aria-hidden="true"></div>
-<div class="col"><div class="two"><button class="alt" id="tb">Back</button><button class="big" id="tn">Next</button></div>
-<div class="two"><button class="lnk needs-voice" id="aloud">Read aloud</button><button class="lnk" id="ts">Skip</button></div></div></section>
 <section class="sheet" data-safe id="ask" role="dialog" aria-modal="true" aria-labelledby="askh" hidden>
 <h2 id="askh"></h2><p id="askp"></p>
 <div class="col"><button class="big" id="yes"></button><button class="alt" id="no">Go back</button></div></section>

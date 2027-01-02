@@ -55,6 +55,8 @@ const raw = (page, key) => page.evaluate(k => localStorage.getItem(k), key), sav
 const everything = page => page.evaluate(() => ({ ...localStorage }));
 // The puzzle being played, as it is saved.
 const game = async page => { const s = await saved(page); return s.games[s.level]; };
+// How to play: the title of its step, and its Back, Next and Finish.
+const head = page => page.locator('#ksheet .step h3'), step = (page, name = 'Next') => page.locator('#ksheet .foot').getByRole('button', { name, exact: true });
 const sheet = page => page.locator('#ksheet'), feed = page => page.locator('#kfeed'), card = page => page.locator('.sheet:not([hidden])'), wait = (page, ms) => page.clock.runFor(ms);
 // Goes on playing, or opens the pause screen.
 const resume = async page => { if (await page.locator('#menu').isVisible()) await page.locator('#resume').click(); }, pause = async page => { if (!await page.locator('#menu').isVisible()) await page.locator('#pause').click(); };
@@ -65,4 +67,4 @@ const square = (page, i) => page.locator(`#board [data-i="${i}"]`), number = (pa
 // Answers from outside services, made up here. Nothing in a test reaches the real ones.
 const answer = async (page, address, reply) => { const got = []; await page.context().route(`${address}**`, route => { got.push({ url: route.request().url(), body: route.request().postData() }); const r = reply(got.length); return r === 'offline' ? route.abort() : route.fulfill({ json: r, headers: { 'Access-Control-Allow-Origin': '*' } }); }); return got; };
 
-module.exports = { test, expect: base.expect, APP, ROOT, FOLDER, KEY, raw, saved, everything, game, sheet, feed, card, wait, resume, pause, more, square, number, fill, answer };
+module.exports = { test, expect: base.expect, APP, ROOT, FOLDER, KEY, raw, saved, everything, game, head, step, sheet, feed, card, wait, resume, pause, more, square, number, fill, answer };

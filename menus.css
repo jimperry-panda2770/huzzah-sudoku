@@ -14,7 +14,10 @@
 .rd.on { background: var(--btn); color: #fff; }
 .talk { left: 8px; }
 /* The titles between those corners. The two wide fonts need smaller letters, and on a short screen the title keeps clear of the corners */
-:root:is([data-f=clear], [data-f=wide]) :is(#look, #prefs, #tour, #setup, #ask) h2 { font-size: clamp(21px, 6.6cqw, 34px) !important; }
-@container (max-height: 700px) { :is(#look, #prefs, #tour, #setup, #ask) h2 { max-width: calc(100cqw - 108px); } }
+:root:is([data-f=clear], [data-f=wide]) :is(#look, #prefs, #setup, #ask) h2 { font-size: clamp(21px, 6.6cqw, 34px) !important; }
+@container (max-height: 700px) { :is(#look, #prefs, #setup, #ask) h2 { max-width: calc(100cqw - 108px); } }
 /* Without a voice on the phone, Skip stands alone */
-html[data-voice=no] #tour .two:has(#ts) { grid-template-columns: 1fr; }
+/* Short messages from the kit. Over the board they stay above its buttons (above in version.js). On Pause and the other full screens they cover the title, never a button. */
+#ktoast svg { width: 24px; height: 24px; }
+@media (min-aspect-ratio: 1/1) and (min-width: 640px) { body:not(:has(dialog[open])) :is(#ktoast, #backnote) { left: 27%; max-width: 44%; } } /* the buttons are on the right there */
+body:has(.sheet:not([hidden])):not(:has(dialog[open])) :is(#ktoast, #backnote) { top: calc(12px + env(safe-area-inset-top)); bottom: auto; left: 50%; }
