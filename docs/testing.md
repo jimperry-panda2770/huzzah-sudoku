@@ -8,6 +8,7 @@
 | `npm run lint` | Common code mistakes and unsafe habits (ESLint) | Seconds |
 | `npm run check:pwa` | Manifest, icons, offline list, links, version, security policy | Seconds |
 | `npm run check:kit` | The shared kit wasn't changed inside this game | Seconds |
+| `npm run check:standards` | Which of our standards this game doesn't have yet. It only warns. See [Standards](https://github.com/jimperry-panda2770/PWA-Template/blob/main/docs/standards.md) | Seconds |
 | `npm run check:production` | Secrets, leftovers and size | Seconds |
 | `npm run test:unit` | That the checks themselves work | Seconds |
 | `npm run checks` | All of the above | About ten seconds |
@@ -26,6 +27,7 @@ There is no build, so "production build" means: serve the real files in a folder
 | `data.spec.js` | Saved puzzles, damage, backups, puzzles brought over by a link, full storage |
 | `rooms.spec.js` | Rooms with a pretend script, and exactly what is sent |
 | `feedback.spec.js` | Feedback, with a pretend answer, and exactly what is sent |
+| `walk.spec.js` | How to play: the buttons stay put, one line at the top, the moving pictures, and the sound button |
 | `standards.spec.js` | The Back button, System, Light and Dark, Feedback on every screen, and what the picture covers. `private.js` helps it look inside the picture |
 | `vote.spec.js` | Voting on ideas, with a pretend list |
 | `injection.spec.js` | Harmful code in backups, links, rooms and messages. Also that the security policy blocks code that gets through |
@@ -49,7 +51,7 @@ The tests name each of these.
 - **A square with notes is read aloud as "empty".** People who use a screen reader don't hear its notes.
 - **Undo looks pale** when there is nothing to undo, but isn't marked as turned off.
 - **Some buttons are a little small.** The four levels are 38 pixels tall, and headings that open are 43. Our rule is 44.
-- **On phones,** the pause, Colors and text, setup and finish screens can be pushed sideways, by up to 21 pixels. On the smallest ones, 320 by 568, some also scroll down, Tournament and Computer run past their buttons when they are chosen (up to 31 pixels in the Wide font), and the last walkthrough picture is a little too wide.
+- **On phones,** the pause, Colors and text, setup and finish screens can be pushed sideways, by up to 21 pixels. On the smallest ones, 320 by 568, some also scroll down, Tournament and Computer run past their buttons when they are chosen (up to 31 pixels in the Wide font).
 
 ## Which browser
 

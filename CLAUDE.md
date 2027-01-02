@@ -49,10 +49,12 @@ Commit titles start with the version when it changes: `v1.2.0: Add weekly totals
 - Major: people have to do something, or it can't be undone. Minor: something new. Patch: a fix.
 
 ## What the game needs to keep
+`npm run check:standards` says which of our shared standards this game doesn't have yet. It only warns. The answers are in `scripts/standards-here.json`. **Only Jim decides that a standard isn't for this game.**
+
 - Help with the version at the top and a search box, and a walkthrough with moving pictures.
 - "Update ready: X to Y" with Update now, What's new and Later. In the middle of a puzzle, a dot on Pause waits instead. Nothing installs without a yes while the game is open.
 - Feedback on every screen: 1 to 5 stars on one row, then Idea, Problem, Question or Comment. A picture of the screen is optional, starts unticked, and covers everything about a room.
-- The phone's Back button pauses, closes what's open, goes back a step in the walkthrough, and needs a second press to leave from the pause screen.
+- The phone's Back button pauses, closes what's open, and needs a second press to leave from the pause screen.
 - **Vote on ideas**, on the pause screen.
 - **About this app** credits Jim Perry, then Claude, then outside sources. It never says where information is stored.
 - Seven themes, always including Fantastic, light and dark, high contrast, four number sizes, five fonts and read aloud. Light and dark is called System, Light and Dark. A wrong number has a wavy line as well as a color. The read aloud icon is the letter A with sound waves, never a speaker.

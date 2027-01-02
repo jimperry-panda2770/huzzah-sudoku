@@ -3,7 +3,7 @@
 self.APP = {
   id: 'huzzah-sudoku',
   name: 'Huzzah Sudoku',
-  version: '1.9.1',
+  version: '1.10.0',
   url: 'https://jimperry-panda2770.github.io/huzzah-sudoku/',
   // The address of the App Feedback script. It adds feedback and votes, and gives back only the ideas chosen for the voting list.
   inbox: 'https://script.google.com/macros/s/AKfycbxWFeZYZ_jLXmRfDBljal0DpfrA0Yle0DkfC4VlBH9cVe7kCep90bylw1IdiAhgvQhCvg/exec',
@@ -16,7 +16,15 @@ self.APP = {
   qr: 'qr.svg',
   // The picture for feedback leaves the pause screen out, so it shows the game behind it.
   leaveOut: '#menu',
+  // Short messages stay above these buttons.
+  above: '#ctl',
   notes: [
+    { version: '1.10.0', date: 'January 1, 2027', main: 'How to play is clearer, and short messages no longer cover buttons.', items: [
+      'How to play works the same way as in our other apps. Back and Next always stay in the same place, and an X closes it.',
+      'Each step can be read aloud, and you can send feedback from any step.',
+      'Your phone’s Back button closes How to play. Use its own Back to go back a step.',
+      'Tap a short message to close it, or have it read aloud.'
+    ] },
     { version: '1.9.1', date: 'December 31, 2026', main: 'From Pause, the picture in Feedback shows your game.', items: [
       'When you send feedback from Pause and add a picture, it shows your puzzle instead of the Pause screen.',
       'Names and room codes are still covered, and it still goes only if you tick its box.'

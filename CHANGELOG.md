@@ -7,6 +7,23 @@ Use these headings when they apply: Added, Changed, Fixed, Removed, Security, **
 
 Versions up to 1.8.1 were copied from `version.js` when this file was started.
 
+## [1.10.0] - 2027-01-01
+
+### Added
+- `npm run check:standards`, with this game's answers in `scripts/standards-here.json`. It only warns. The workflow and skills use it.
+
+### Changed
+- Shared kit **2.3.1**, from 2.2.1. The walkthrough uses `Kit.walk()`, with the same moving pictures. The sound question is now a button on its last step, and **Finish** leaves the sound as it is.
+- The phone's Back button closes the walkthrough, as in Jam Jar Tumble. Before, it went back a step.
+
+### Fixed
+- Short messages and "Press back again to leave" covered number buttons and buttons on Pause. Over the board they now stay above the buttons (`above` in `version.js`), or over the board when the buttons are beside it. On Pause and the other full screens they cover the title.
+- On the smallest phones, the last moving picture of the walkthrough was wider than the screen. Its known limit is out of `layout.spec.js`.
+- A test for the picture from Pause now waits until the squares of the board have arrived.
+
+### Saved data
+- No change.
+
 ## [1.9.1] - 2026-12-31
 
 ### Changed
